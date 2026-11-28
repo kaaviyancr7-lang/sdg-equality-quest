@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SDG 5 &amp; 9 World Equality Quest — Unified Real-Player OS &amp; All-Field AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            sdg5: '#FF3A21',
+            sdg9: '#FD6925',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 245, 212, 0.35) transparent;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .cyber-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 58, 33, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 78%, rgba(0, 245, 212, 0.15) 0%, transparent 48%),
+        radial-gradient(circle at 50% 45%, rgba(253, 105, 37, 0.12) 0%, transparent 60%),
+        #04060c;
+    }
+    html:not(.dark) .cyber-bg {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 58, 33, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(253, 105, 37, 0.08) 0%, transparent 45%),
+        #f8fafc;
+    }
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+    }
+    .glass-card {
+      background: rgba(13, 19, 38, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    html:not(.dark) .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    .glass-card-active {
+      border: 1px solid rgba(0, 245, 212, 0.55) !important;
+      box-shadow: 0 0 28px rgba(0, 245, 212, 0.18);
+    }
+    .neon-btn {
+      background: linear-gradient(135deg, #FF3A21 0%, #FD6925 50%, #00bbf9 100%);
+      background-size: 200% 200%;
+      animation: gradientFlow 5s ease infinite;
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(255, 58, 33, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .neon-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(255, 58, 33, 0.5); }
+    .neon-btn:active { transform: scale(0.98); }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake-anim { animation: shake 0.38s ease-in-out; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -0.35rem;
+      height: 1.2rem;
+      width: 1.2rem;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid currentColor;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .podium-1 {
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.28) 0%, rgba(234, 179, 8, 0.06) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.6);
+    }
+    .podium-2 {
+      background: linear-gradient(180deg, rgba(203, 213, 225, 0.22) 0%, rgba(148, 163, 184, 0.06) 100%);
+      border: 1px solid rgba(203, 213, 225, 0.45);
+    }
+    .podium-3 {
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.24) 0%, rgba(180, 83, 9, 0.06) 100%);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+    }
+  </style>
+</head>
+<body class="text-slate-900 dark:text-slate-100 transition-colors duration-200">
+  <div class="cyber-bg"></div>
+  <div class="cyber-grid"></div>
+  <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <div id="toast-banner" class="hidden fixed bottom-20 lg:bottom-6 right-5 z-50 glass-card border border-cyan-400/60 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-cyan-700 dark:text-cyan-200 shadow-2xl max-w-sm"></div>
+
+  <!-- ==================== 1. SECURIFIED REAL-PLAYER AUTH GATE ==================== -->
+  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 relative z-20">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="flex -space-x-1.5 mb-3">
+          <span class="w-11 h-11 rounded-2xl bg-[#FF3A21] text-white font-display font-extrabold text-lg flex items-center justify-center shadow-lg">5</span>
+          <span class="w-11 h-11 rounded-2xl bg-[#FD6925] text-white font-display font-extrabold text-lg flex items-center justify-center shadow-lg">9</span>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-600 dark:text-emerald-300 font-mono text-[10px] font-bold mb-1.5">
+          <span>● REAL PLAYERS ONLY</span>
+          <span>•</span>
+          <span>1,000 GENDER EQUALITY QUIZZES</span>
+          <span>•</span>
+          <span>ALL-FIELD AI</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">SDG 5 &amp; 9 Equality Quest</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          Log in or create a real player account for Friend Codes, Direct Friend Chat, "Played Last" Leaderboard, and SDG 5 × 9 Simulation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 bg-slate-200/80 dark:bg-slate-950/90 p-1 rounded-xl border border-slate-300/70 dark:border-slate-800 mb-4">
+        <button id="tab-login" type="button" onclick="switchAuthMode('login')" class="py-2 text-xs font-bold rounded-lg bg-white dark:bg-slate-800 text-[#FF3A21] dark:text-cyan-300 shadow-xs transition">
+          LOGIN
+        </button>
+        <button id="tab-register" type="button" onclick="switchAuthMode('register')" class="py-2 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+          CREATE PLAYER ACCOUNT
+        </button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="auth-username" class="block text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400 mb-1">Player Username</label>
+            <input id="auth-username" type="text" required minlength="2" maxlength="24" placeholder="e.g. Kavya or Arjun"
+              class="w-full bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700 focus:border-[#FF3A21] dark:focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none" />
+          </div>
+          <div>
+            <label for="auth-login-code" class="block text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400 mb-1">4-Digit Security PIN</label>
+            <input id="auth-login-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="e.g. 1234"
+              class="w-full bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-amber-600 dark:text-amber-200 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label for="auth-password" class="block text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400 mb-1">Password (min 4 chars)</label>
+          <input id="auth-password" type="password" required minlength="4" placeholder="Enter your password"
+            class="w-full bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700 focus:border-[#FF3A21] dark:focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none" />
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400">Choose Avatar (12 Avatars)</label>
+            <span id="auth-avatar-name" class="text-[10px] font-mono font-bold text-[#FF3A21] dark:text-cyan-300">Athena-9</span>
+          </div>
+          <div id="auth-avatar-grid" class="grid grid-cols-6 gap-2"></div>
+        </div>
+
+        <div id="auth-error" class="hidden text-xs text-rose-500 dark:text-rose-300 bg-rose-500/10 dark:bg-rose-950/60 border border-rose-500/40 rounded-xl p-2.5 text-center font-medium"></div>
+
+        <button type="submit" id="auth-submit-btn" class="w-full neon-btn py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="fingerprint" class="w-4 h-4"></i>
+          <span>Login to Equality Quest</span>
+        </button>
+      </form>
+
+      <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+        <span>Register 2+ players on this browser to test Friend Codes &amp; Chat!</span>
+        <button type="button" onclick="quickDemoFill()" class="text-[#FF3A21] dark:text-cyan-300 hover:underline font-bold cursor-pointer">Fill Sample Player</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col max-w-7xl mx-auto pb-24 lg:pb-10 px-3 sm:px-6">
+    <!-- Sticky HUD Header -->
+    <header class="sticky top-2 z-30 glass-card rounded-2xl px-3.5 py-2.5 mt-2 mb-5 flex items-center justify-between gap-2">
+      <button type="button" onclick="switchTab('studio')" class="flex items-center gap-2.5 text-left cursor-pointer">
+        <div id="hud-avatar" class="w-11 h-11 rounded-xl bg-slate-900 border border-[#FF3A21]/60 overflow-hidden shrink-0"></div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span id="hud-username" class="font-bold text-sm">Player</span>
+            <span id="hud-friend-code-mini" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-400/30 font-bold">WEQ-0000</span>
+          </div>
+          <div id="hud-rank-label" class="text-[11px] text-[#FD6925] dark:text-amber-300 font-bold">LVL 1 • Rank #1</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-200/70 dark:bg-slate-950/80 p-1 rounded-xl border border-slate-300/60 dark:border-slate-800/80">
+        <button type="button" onclick="switchTab('universes')" data-nav="universes" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="orbit" class="w-3.5 h-3.5"></i> 5 Universes (1K)
+        </button>
+        <button type="button" onclick="switchTab('nexus')" data-nav="nexus" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="sliders" class="w-3.5 h-3.5 text-[#FD6925]"></i> SDG 5×9 Lab
+        </button>
+        <button type="button" onclick="switchTab('aether')" data-nav="aether" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="brain-circuit" class="w-3.5 h-3.5 text-cyan-400"></i> All-Field AI
+        </button>
+        <button type="button" onclick="switchTab('armory')" data-nav="armory" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i> Shop
+        </button>
+        <button type="button" onclick="switchTab('leaderboard')" data-nav="leaderboard" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="crown" class="w-3.5 h-3.5"></i> Leaderboard
+        </button>
+        <button type="button" onclick="switchTab('friends')" data-nav="friends" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Friends &amp; Chat
+        </button>
+        <button type="button" onclick="switchTab('studio')" data-nav="studio" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="user-cog" class="w-3.5 h-3.5"></i> Avatars
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1 bg-amber-500/15 border border-amber-400/40 px-2.5 py-1.5 rounded-xl" title="Spendable Coins">
+          <i data-lucide="coins" class="w-4 h-4 text-amber-500 dark:text-amber-400"></i>
+          <span id="hud-coins" class="font-mono text-xs font-extrabold text-amber-700 dark:text-amber-300">300</span>
+        </div>
+        <div class="flex items-center gap-1 bg-[#FF3A21]/15 border border-[#FF3A21]/40 px-2.5 py-1.5 rounded-xl" title="Total Marks / EXP">
+          <i data-lucide="award" class="w-4 h-4 text-[#FF3A21]"></i>
+          <span id="hud-marks" class="font-mono text-xs font-extrabold text-[#FF3A21] dark:text-orange-300">0</span>
+        </div>
+        <button type="button" onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:opacity-90 transition cursor-pointer" title="Toggle Dark/Light Theme">
+          <i data-lucide="sun-moon" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="logoutUser()" class="p-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-500 dark:text-rose-300 hover:bg-rose-500/25 transition cursor-pointer" title="Switch Player / Logout">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 1: 5 UNIVERSES (1,000 GENDER EQUALITY QUIZZES) ==================== -->
+    <main id="view-universes" class="view-section space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF3A21]/15 border border-[#FF3A21]/30 text-[#FF3A21] dark:text-orange-300 text-[11px] font-mono font-bold mb-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              TOPIC LOCKED: UN SDG 5 GENDER EQUALITY • 5 UNIVERSES • 1,000 QUESTIONS
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold">Gender Equality Multiverse (5 Universes × 200 Quizzes)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
+              Every quiz stays strictly on <strong class="text-[#FF3A21] dark:text-cyan-300">Gender Equality (UN SDG 5)</strong>. Earn <strong class="text-emerald-600 dark:text-emerald-300">Marks/EXP</strong> to climb the real-player Leaderboard and <strong class="text-amber-600 dark:text-amber-300">Coins</strong> for power-ups, skips, and bonus rounds.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 shrink-0">
+            <div class="bg-slate-100 dark:bg-slate-950/85 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-center">
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">SOLVED</div>
+              <div id="stat-solved" class="text-base sm:text-lg font-bold text-[#FF3A21] dark:text-cyan-300 mt-0.5">0 / 1000</div>
+            </div>
+            <div class="bg-slate-100 dark:bg-slate-950/85 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-center">
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">ACCURACY</div>
+              <div id="stat-accuracy" class="text-base sm:text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">100%</div>
+            </div>
+            <div class="bg-slate-100 dark:bg-slate-950/85 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-center">
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">POWERS</div>
+              <div id="stat-powers-count" class="text-base sm:text-lg font-bold text-purple-600 dark:text-purple-300 mt-0.5">0 Active</div>
+            </div>
+          </div>
+        </div>
+        <div id="universe-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-5 pt-4 border-t border-slate-200 dark:border-slate-800/80"></div>
+      </div>
+
+      <div id="active-universe-banner" class="glass-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#FF3A21]/35"></div>
+      <div id="universe-levels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </main>
+
+    <!-- ==================== VIEW 2: SDG 5 & 9 EXPLORER, IMPACT SIMULATOR & IDEA HUB ==================== -->
+    <main id="view-nexus" class="view-section hidden space-y-6">
+      <!-- Interactive Goal Explorer -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#FF3A21]">UN 2030 Agenda Deep Dive</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold mt-0.5">SDG 5 &amp; SDG 9 Interactive Goal Explorer</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Inspect official targets and action levers across Gender Equality (SDG 5), Inclusive Innovation (SDG 9), and their Nexus.</p>
+          </div>
+          <div class="inline-flex p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-950 border border-slate-300/70 dark:border-slate-800 self-start">
+            <button type="button" data-ex="sdg5" onclick="selectExplorerTab('sdg5')" class="ex-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FF3A21] text-white cursor-pointer">SDG 5: Gender Equality</button>
+            <button type="button" data-ex="sdg9" onclick="selectExplorerTab('sdg9')" class="ex-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">SDG 9: Innovation</button>
+            <button type="button" data-ex="nexus" onclick="selectExplorerTab('nexus')" class="ex-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">5 + 9 Intersection</button>
+          </div>
+        </div>
+        <div id="explorer-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Inclusive Innovation Impact Simulator -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#FD6925]">Policy &amp; Investment Model</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold mt-0.5">Inclusive Innovation Impact Simulator</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Adjust four gender-inclusive innovation levers to project 2030 social and economic outcomes.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="applySimPreset('baseline')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:opacity-90 cursor-pointer">2025 Baseline</button>
+            <button type="button" onclick="applySimPreset('parity')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#FF3A21] to-[#FD6925] text-white cursor-pointer">2030 Parity (+25 Marks)</button>
+            <button type="button" onclick="analyzeSimulatorWithAI()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500/20 border border-cyan-400/40 text-cyan-700 dark:text-cyan-300 cursor-pointer">✨ Analyze in AI</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 space-y-4 bg-slate-100/80 dark:bg-slate-950/75 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <label for="sim-stem">Women in STEM &amp; R&amp;D Workforce</label>
+                <span id="sim-val-stem" class="text-[#FF3A21] font-mono">31%</span>
+              </div>
+              <input id="sim-stem" type="range" min="15" max="60" value="31" oninput="updateSimulator()" class="w-full text-[#FF3A21]" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <label for="sim-credit">Female Founder Credit &amp; MSME Access</label>
+                <span id="sim-val-credit" class="text-[#FD6925] font-mono">35%</span>
+              </div>
+              <input id="sim-credit" type="range" min="10" max="100" value="35" oninput="updateSimulator()" class="w-full text-[#FD6925]" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <label for="sim-digital">Gender-Equal Digital &amp; ICT Connectivity</label>
+                <span id="sim-val-digital" class="text-[#FF3A21] font-mono">62%</span>
+              </div>
+              <input id="sim-digital" type="range" min="20" max="100" value="62" oninput="updateSimulator()" class="w-full text-[#FF3A21]" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <label for="sim-infra">Gender-Safe Transit &amp; Care Infrastructure</label>
+                <span id="sim-val-infra" class="text-[#FD6925] font-mono">40%</span>
+              </div>
+              <input id="sim-infra" type="range" min="15" max="100" value="40" oninput="updateSimulator()" class="w-full text-[#FD6925]" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-4 bg-slate-100/80 dark:bg-slate-950/75 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+                <div id="sim-score-eq" class="font-display text-3xl font-extrabold text-[#FF3A21]">43%</div>
+                <div class="text-xs font-bold mt-1">SDG 5 Parity Score</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+                <div id="sim-score-in" class="font-display text-3xl font-extrabold text-[#FD6925]">42%</div>
+                <div class="text-xs font-bold mt-1">SDG 9 Innovation Index</div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>Projected Annual Global GDP Dividend</span>
+                <span id="sim-gdp" class="text-[#FF3A21] font-mono">+$5.9T</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-300 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="sim-bar-gdp" class="h-full bg-[#FF3A21] rounded-full transition-all duration-300" style="width: 49%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>New Women-Led STEM &amp; Clean-Tech Startups</span>
+                <span id="sim-startups" class="text-[#FD6925] font-mono">+2.3M</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-300 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="sim-bar-startups" class="h-full bg-[#FD6925] rounded-full transition-all duration-300" style="width: 46%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Community Action & Idea Hub -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-500">Co-Creation Showcase</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold mt-0.5">Community Action &amp; Idea Hub</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Upvote grassroots SDG 5 &amp; 9 solutions (+10 Marks) or publish your own pitch (+30 Marks).</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div id="community-ideas-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+          <form onsubmit="submitCommunityIdea(event)" class="lg:col-span-4 p-5 rounded-2xl bg-slate-100/90 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-base">Pitch an Inclusive Solution</h3>
+              <button type="button" onclick="draftIdeaWithAI()" class="text-[11px] font-bold text-[#FD6925] hover:underline cursor-pointer">✨ AI Draft</button>
+            </div>
+            <input id="pitch-title" type="text" required placeholder="Project Title"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm outline-none" />
+            <select id="pitch-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm outline-none">
+              <option value="Nexus">5 + 9 Nexus</option>
+              <option value="SDG 5">SDG 5 (Gender Equality)</option>
+              <option value="SDG 9">SDG 9 (Innovation)</option>
+            </select>
+            <textarea id="pitch-desc" rows="3" required placeholder="Describe how your solution empowers women &amp; girls or builds inclusive infrastructure..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm outline-none"></textarea>
+            <button type="submit" class="w-full neon-btn py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+              Publish Idea (+30 Marks)
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3: AETHER-X ALL-FIELD AI (CS, SOCIAL, EVERY FIELD) ==================== -->
+    <main id="view-aether" class="view-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 glass-card rounded-3xl p-5 sm:p-6 flex flex-col h-[580px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center shrink-0">
+                <i data-lucide="cpu" class="w-6 h-6 text-slate-950"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="font-display text-lg font-bold">AETHER-X // All-Field AI</h2>
+                  <span id="ai-engine-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-400/30 font-bold">OFFLINE + CLOUD READY</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Answers Computer Science, Social Studies, Math, Science, History, Economics &amp; Every Field</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleGeminiDrawer()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold cursor-pointer">API Key</button>
+              <button type="button" onclick="clearAetherChat()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold cursor-pointer">Clear</button>
+            </div>
+          </div>
+
+          <!-- Optional Live Gemini Key Bar -->
+          <div id="gemini-key-drawer" class="hidden mt-3 p-3 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 flex flex-col sm:flex-row gap-2 text-xs">
+            <input id="gemini-key-input" type="password" placeholder="Optional Gemini API key (built-in all-field offline engine works without any key)"
+              class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 outline-none" />
+            <button type="button" onclick="saveGeminiKey()" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold cursor-pointer">Save Key</button>
+          </div>
+
+          <div id="aether-messages" class="flex-1 overflow-y-auto py-4 space-y-3 pr-1"></div>
+
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="flex gap-1.5 overflow-x-auto pb-1">
+              <button type="button" onclick="askAetherPreset('Explain binary search trees, recursion, and Big-O time complexity in computer science with a code example')" class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] font-bold text-cyan-700 dark:text-cyan-300 whitespace-nowrap cursor-pointer">Computer Science &amp; Code</button>
+              <button type="button" onclick="askAetherPreset('Explain social institutions, civics, democracy, and economic mobility in social studies')" class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] font-bold text-purple-700 dark:text-purple-300 whitespace-nowrap cursor-pointer">Social Studies &amp; Civics</button>
+              <button type="button" onclick="askAetherPreset('Explain Newton laws of motion, photosynthesis, and probability in STEM')" class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] font-bold text-amber-700 dark:text-amber-300 whitespace-nowrap cursor-pointer">Physics, Bio &amp; Math</button>
+              <button type="button" onclick="askAetherPreset('How do UN SDG 5 and SDG 9 reinforce each other for gender equality?')" class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] font-bold text-[#FF3A21] dark:text-orange-300 whitespace-nowrap cursor-pointer">SDG 5 &amp; 9 Equality</button>
+            </div>
+            <form onsubmit="handleAetherSubmit(event)" class="flex gap-2">
+              <input id="aether-input" type="text" required placeholder="Ask AETHER-X anything in Computer Science, Social, Science, Math, or any field..."
+                class="flex-1 bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-3 text-xs sm:text-sm outline-none" />
+              <button type="submit" class="neon-btn px-5 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="send" class="w-4 h-4"></i> Ask AI
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="glass-card rounded-3xl p-5 space-y-3">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-500 font-bold">ALL-FIELD COVERAGE</span>
+            <h3 class="font-display text-lg font-bold">Every Field Covered</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              While the 1,000-question Quiz Mode stays strictly locked on <strong>Gender Equality (UN SDG 5)</strong>, AETHER-X answers questions across <strong>Computer Science</strong> (algorithms, data structures, OS, networking, databases, Python/JS code), <strong>Social</strong> (sociology, civics, history, economics, law), <strong>STEM</strong>, and general topics.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-3xl p-5 space-y-3 border border-amber-400/35">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-amber-500 font-bold">GENDER EQUALITY BONUS</span>
+            <h3 class="font-display text-lg font-bold">Play a Bonus Equality Quiz</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Spend <strong class="text-amber-500">20 Coins</strong> for an instant Gender Equality bonus question worth <strong class="text-[#FF3A21] dark:text-cyan-300">+80 Marks</strong> &amp; <strong class="text-amber-500">+45 Coins</strong>.</p>
+            <button type="button" onclick="playBonusQuestion()" class="w-full neon-btn py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="zap" class="w-4 h-4"></i> Play Bonus Question (20 Coins)
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 4: COIN SHOP & POWER ARMORY ==================== -->
+    <main id="view-armory" class="view-section hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-amber-500 font-bold">POWER-UP STORE</span>
+            <h2 class="font-display text-2xl font-bold">Skip Questions, Bonus Rounds &amp; Permanent Powers</h2>
+          </div>
+          <div class="bg-amber-500/15 border border-amber-400/40 px-4 py-2.5 rounded-2xl flex items-center gap-2">
+            <i data-lucide="coins" class="w-5 h-5 text-amber-500"></i>
+            <div id="armory-coin-balance" class="text-sm sm:text-base font-extrabold font-mono text-amber-600 dark:text-amber-300">300 Coins</div>
+          </div>
+        </div>
+        <div id="powers-shop-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 5: REAL-PLAYER LEADERBOARD (PLAYED LAST + MARKS) ==================== -->
+    <main id="view-leaderboard" class="view-section hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-amber-500 font-bold">REAL PLAYERS ONLY • ZERO AI BOTS</span>
+            <h2 class="font-display text-2xl font-bold">Real-Player Leaderboard &amp; Recent Players</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Contains only real registered player accounts—no AI bots. Switch between <strong>Played Last</strong> and <strong>Highest Marks</strong>.</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-200 dark:bg-slate-950/85 p-1 rounded-xl border border-slate-300 dark:border-slate-800">
+            <button type="button" onclick="setLeaderboardSort('recent')" id="lb-sort-recent" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#FF3A21] text-white cursor-pointer">Played Last</button>
+            <button type="button" onclick="setLeaderboardSort('marks')" id="lb-sort-marks" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer">Highest Marks</button>
+          </div>
+        </div>
+        <div id="podium-container" class="grid grid-cols-3 gap-2 sm:gap-4 items-end pt-4 pb-4 px-1 sm:px-6 mb-6"></div>
+        <div id="leaderboard-list" class="space-y-2.5"></div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 6: REAL FRIENDS, FRIEND CODES & LIVE CHAT ==================== -->
+    <main id="view-friends" class="view-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4 border border-cyan-400/35">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-500 font-bold">REAL PLAYER FRIEND CODE (NO AI)</span>
+          <h3 class="font-display text-xl font-bold">Your Friend Code</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Share your Friend Code with another real player so you become mutual friends and can chat directly.</p>
+
+          <div class="bg-slate-100 dark:bg-slate-950/90 border border-cyan-400/45 rounded-2xl p-4 text-center space-y-2">
+            <div id="my-friend-code-display" class="text-2xl font-extrabold font-mono tracking-widest text-cyan-600 dark:text-cyan-300">WEQ-0000</div>
+            <button type="button" onclick="copyMyFriendCode()" class="w-full neon-btn py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4"></i> Copy Friend Code
+            </button>
+          </div>
+
+          <form onsubmit="addFriendByCode(event)" class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <label for="friend-code-input" class="block text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400">Add Real Player by Friend Code</label>
+            <div class="flex gap-2">
+              <input id="friend-code-input" type="text" required placeholder="e.g. WEQ-1234"
+                class="flex-1 bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-xs font-mono uppercase outline-none" />
+              <button type="submit" class="neon-btn px-4 py-2.5 rounded-xl text-xs whitespace-nowrap cursor-pointer">+ Add</button>
+            </div>
+          </form>
+
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div class="text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400 mb-2">Other Real Players on This Browser</div>
+            <div id="other-players-directory" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 glass-card rounded-3xl p-5 sm:p-6 flex flex-col h-[560px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-purple-500 font-bold">REAL FRIENDS &amp; DIRECT CHAT</span>
+              <h2 id="chat-active-header" class="font-display text-lg font-bold">Select a Friend to Chat</h2>
+            </div>
+            <div id="friends-chips-bar" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1"></div>
+          </div>
+
+          <div id="friend-chat-messages" class="flex-1 overflow-y-auto py-4 space-y-2.5 pr-1"></div>
+
+          <form onsubmit="sendFriendMessage(event)" class="pt-3 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+            <input id="friend-chat-input" type="text" placeholder="Type a message to your real friend..."
+              class="flex-1 bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-3 text-xs sm:text-sm outline-none" />
+            <button type="submit" class="neon-btn px-5 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i> Send
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 7: AVATAR STUDIO (12 AVATARS) ==================== -->
+    <main id="view-studio" class="view-section hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-purple-500 font-bold">PLAYER IDENTITY</span>
+            <h2 class="font-display text-2xl font-bold">Choose Your Avatar (12 Avatars)</h2>
+          </div>
+          <div class="flex items-center gap-4 bg-slate-100 dark:bg-slate-950/80 p-3.5 rounded-2xl border border-cyan-400/40">
+            <div id="studio-preview-avatar" class="w-14 h-14 rounded-2xl border-2 border-[#FF3A21] overflow-hidden shrink-0"></div>
+            <div>
+              <div id="studio-preview-name" class="text-base font-bold">Player</div>
+              <div id="studio-preview-code" class="text-xs font-mono text-amber-600 dark:text-amber-300">Friend Code: WEQ-0000</div>
+            </div>
+          </div>
+        </div>
+        <div id="studio-avatar-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation Dock -->
+    <nav class="lg:hidden fixed bottom-2 left-2 right-2 z-30 glass-card rounded-2xl px-1 py-1.5 flex items-center justify-around border border-slate-300/70 dark:border-slate-700/80">
+      <button type="button" onclick="switchTab('universes')" data-nav="universes" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold">
+        <i data-lucide="orbit" class="w-4 h-4 mb-0.5"></i> Quiz
+      </button>
+      <button type="button" onclick="switchTab('nexus')" data-nav="nexus" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold">
+        <i data-lucide="sliders" class="w-4 h-4 mb-0.5"></i> SDG 5×9
+      </button>
+      <button type="button" onclick="switchTab('aether')" data-nav="aether" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold">
+        <i data-lucide="brain-circuit" class="w-4 h-4 mb-0.5"></i> AI
+      </button>
+      <button type="button" onclick="switchTab('armory')" data-nav="armory" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold">
+        <i data-lucide="sparkles" class="w-4 h-4 mb-0.5"></i> Shop
+      </button>
+      <button type="button" onclick="switchTab('leaderboard')" data-nav="leaderboard" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold">
+        <i data-lucide="crown" class="w-4 h-4 mb-0.5"></i> Ranks
+      </button>
+      <button type="button" onclick="switchTab('friends')" data-nav="friends" class="nav-btn flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold">
+        <i data-lucide="message-square" class="w-4 h-4 mb-0.5"></i> Chat
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== 3. GENDER EQUALITY QUIZ MODAL ==================== -->
+  <div id="quiz-modal" class="hidden fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-2xl flex flex-col text-white">
+    <div class="max-w-3xl w-full mx-auto px-4 pt-4 pb-2 flex items-center gap-3">
+      <button type="button" onclick="closeQuizModal()" class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="flex-1">
+        <div class="flex justify-between text-[11px] font-mono text-slate-400 mb-1">
+          <span id="quiz-level-title">UNIVERSE I // GENDER EQUALITY</span>
+          <span id="quiz-q-counter">QUESTION 1 OF 10</span>
+        </div>
+        <div class="h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#FF3A21] via-[#FD6925] to-cyan-400 transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1 bg-amber-500/15 border border-amber-400/40 px-2.5 py-1.5 rounded-xl text-amber-300 font-mono text-xs font-bold">
+          <i data-lucide="coins" class="w-3.5 h-3.5"></i>
+          <span id="quiz-coins-live">300</span>
+        </div>
+        <div class="flex items-center gap-1 bg-rose-950/50 border border-rose-500/35 px-2.5 py-1.5 rounded-xl text-rose-300 font-mono text-xs font-bold">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+          <span id="quiz-shields-count">3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto max-w-3xl w-full mx-auto px-4 py-3 flex flex-col justify-center">
+      <div id="quiz-card" class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-7 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="quiz-difficulty-tag" class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase bg-[#FF3A21]/20 text-orange-300 border border-[#FF3A21]/40 font-bold">
+            UN SDG 5 • GENDER EQUALITY
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="quiz-marks-tag" class="font-mono text-xs text-emerald-300 bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-500/30">
+              +30 Marks • +15 Coins
+            </span>
+            <span id="quiz-timer" class="font-mono text-xs text-cyan-300 bg-cyan-950/50 px-2.5 py-1 rounded-lg border border-cyan-500/30">
+              00:45
+            </span>
+          </div>
+        </div>
+
+        <h3 id="quiz-question-text" class="font-display text-base sm:text-xl font-bold text-white leading-snug">Loading...</h3>
+        <div id="quiz-options-container" class="space-y-2.5"></div>
+        <div id="quiz-feedback-box" class="hidden rounded-2xl p-3.5 border text-xs sm:text-sm leading-relaxed"></div>
+      </div>
+    </div>
+
+    <div class="max-w-3xl w-full mx-auto px-4 py-3.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="usePower5050()" class="px-3 py-2 rounded-xl bg-slate-900 border border-purple-500/40 text-purple-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 50/50 (25c)
+        </button>
+        <button type="button" onclick="usePowerSkipQuestion()" class="px-3 py-2 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="fast-forward" class="w-3.5 h-3.5"></i> Skip (35c)
+        </button>
+        <button type="button" onclick="usePowerAetherOracle()" class="px-3 py-2 rounded-xl bg-slate-900 border border-cyan-500/40 text-cyan-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="brain-circuit" class="w-3.5 h-3.5"></i> SDG 5 Clue (20c)
+        </button>
+      </div>
+      <button type="button" id="quiz-action-btn" onclick="handleQuizAction()" disabled class="neon-btn px-6 py-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+        Submit Answer
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 4. QUIZ RESULT MODAL ==================== -->
+  <div id="result-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex items-center justify-center p-4 text-white">
+    <div class="rounded-3xl bg-slate-900 border border-slate-800 max-w-md w-full p-7 text-center space-y-5 shadow-2xl">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#FF3A21] to-[#FD6925] flex items-center justify-center">
+        <i data-lucide="award" class="w-8 h-8 text-white"></i>
+      </div>
+      <div>
+        <span id="result-status-tag" class="text-[11px] font-mono uppercase tracking-widest text-cyan-400 font-bold">COMPLETED</span>
+        <h2 id="result-title" class="font-display text-2xl font-bold mt-1">Round Complete!</h2>
+        <p id="result-subtitle" class="text-xs text-slate-400 mt-1">Your Marks, Coins, and "Played Last" rank have been updated.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <div class="text-[10px] font-mono text-slate-400">SCORE</div>
+          <div id="result-score" class="text-lg font-bold text-emerald-400">8/10</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <div class="text-[10px] font-mono text-slate-400">MARKS</div>
+          <div id="result-marks" class="text-lg font-bold text-cyan-300">+250</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <div class="text-[10px] font-mono text-slate-400">COINS</div>
+          <div id="result-coins" class="text-lg font-bold text-amber-300">+120</div>
+        </div>
+      </div>
+      <button type="button" onclick="closeResultModal()" class="w-full neon-btn py-3.5 rounded-xl text-sm uppercase tracking-wider cursor-pointer">
+        Continue
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==================== SAFE ICON HELPER ====================
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    // ==================== THEME TOGGLE ====================
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.classList.toggle('dark');
+      localStorage.setItem('weq_theme_v1', root.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    if (localStorage.getItem('weq_theme_v1') === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+
+    // ==================== 12 AVATARS ====================
+    const AVATARS = [
+      { id: 'av1', name: 'Athena-9', bg: 'from-[#FF3A21] to-[#FD6925]', visor: '#00f5d4', hair: '#fef08a', skin: '#f8fafc' },
+      { id: 'av2', name: 'Solaris', bg: 'from-purple-500 to-indigo-800', visor: '#fee440', hair: '#00bbf9', skin: '#e2e8f0' },
+      { id: 'av3', name: 'Nova-X', bg: 'from-pink-500 to-rose-800', visor: '#00f5d4', hair: '#fee440', skin: '#f1f5f9' },
+      { id: 'av4', name: 'Vanguard', bg: 'from-emerald-400 to-teal-800', visor: '#f15bb5', hair: '#a855f7', skin: '#cbd5e1' },
+      { id: 'av5', name: 'Aegis', bg: 'from-amber-400 to-orange-700', visor: '#38bdf8', hair: '#ffffff', skin: '#f8fafc' },
+      { id: 'av6', name: 'Lyra-Q', bg: 'from-fuchsia-500 to-purple-900', visor: '#00f5d4', hair: '#38bdf8', skin: '#e2e8f0' },
+      { id: 'av7', name: 'Orion-Lex', bg: 'from-sky-400 to-indigo-900', visor: '#fee440', hair: '#00f5d4', skin: '#f8fafc' },
+      { id: 'av8', name: 'Valkyrie', bg: 'from-rose-500 to-purple-900', visor: '#00f5d4', hair: '#ffffff', skin: '#f1f5f9' },
+      { id: 'av9', name: 'Zenith-AI', bg: 'from-teal-400 to-cyan-900', visor: '#f15bb5', hair: '#fee440', skin: '#cbd5e1' },
+      { id: 'av10', name: 'Astra', bg: 'from-violet-500 to-fuchsia-900', visor: '#00f5d4', hair: '#f15bb5', skin: '#f8fafc' },
+      { id: 'av11', name: 'Helios', bg: 'from-orange-500 to-red-900', visor: '#fee440', hair: '#38bdf8', skin: '#e2e8f0' },
+      { id: 'av12', name: 'Nexus-Ω', bg: 'from-cyan-500 to-blue-900', visor: '#fee440', hair: '#f8fafc', skin: '#f8fafc' }
+    ];
+
+    function renderAvatarSVG(avatarId, sizeClass = 'w-10 h-10') {
+      const av = AVATARS.find(a => a.id === avatarId) || AVATARS[0];
+      return `
+        <div class="${sizeClass} rounded-xl bg-gradient-to-br ${av.bg} flex items-center justify-center relative overflow-hidden">
+          <svg viewBox="0 0 64 64" class="w-full h-full">
+            <circle cx="32" cy="32" r="28" fill="rgba(4,6,12,0.22)"/>
+            <path d="M15 28 C15 13, 49 13, 49 28 L51 45 L13 45 Z" fill="${av.hair}" opacity="0.9"/>
+            <rect x="20" y="20" width="24" height="26" rx="11" fill="${av.skin}"/>
+            <rect x="17" y="26" width="30" height="7" rx="3.5" fill="#04060c"/>
+            <rect x="20" y="28" width="24" height="3" rx="1.5" fill="${av.visor}"/>
+            <path d="M14 56 C16 47, 48 47, 50 56 Z" fill="#0f172a"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    // ==================== 5 UNIVERSES (1,000 GENDER EQUALITY QUESTIONS — TOPIC LOCKED) ====================
+    const UNIVERSES_META = [
+      { id: 1, code: 'UNIVERSE I', name: 'Equal Pay & Care Economy', subtitle: 'UN SDG Target 5.4: Unpaid care labor, parental leave & wage parity (200 Quizzes)' },
+      { id: 2, code: 'UNIVERSE II', name: 'Equal Rights & Laws', subtitle: 'UN SDG Targets 5.1–5.3 & 5.a: CEDAW, property rights & anti-violence (200 Quizzes)' },
+      { id: 3, code: 'UNIVERSE III', name: 'Equal Access in Tech & AI', subtitle: 'UN SDG Target 5.b × 9.5: Fair AI algorithms, STEM & digital inclusion (200 Quizzes)' },
+      { id: 4, code: 'UNIVERSE IV', name: 'Equal Voice & Leadership', subtitle: 'UN SDG Target 5.5: Parliaments, local councils, boards & sponsorship (200 Quizzes)' },
+      { id: 5, code: 'UNIVERSE V', name: 'Equal Health & Budgeting', subtitle: 'UN SDG Targets 5.6 & 5.c: Reproductive health, gender budgeting & GDP growth (200 Quizzes)' }
+    ];
+
+    const GENDER_EQUALITY_SEEDS = {
+      1: [
+        { tag: 'TARGET 5.4 • EQUAL PAY', q: 'What is the core principle of "Equal pay for work of equal value"?', options: ['Workers doing jobs of comparable skill, effort, and responsibility earn equal pay regardless of gender', 'Only identical job titles get equal pay', 'Part-time workers earn half hourly rates', 'Bonuses apply only to senior staff'], correct: 0, rationale: 'Equal pay for work of equal value compares job worth objectively across roles, preventing female-dominated professions from being undervalued.' },
+        { tag: 'TARGET 5.4 • UNPAID CARE', q: 'How much more time do women spend on unpaid care & domestic work globally, and how does SDG Target 5.4 address it?', options: ['At least 2.5× more time; addressed via public childcare, infrastructure, social protection, and shared household roles', 'Equal time (1×); no policy changes needed', '1.1× more time; addressed by excluding unpaid care from national surveys', '5× more time; addressed by restricting women from full-time jobs'], correct: 0, rationale: 'UN Women data shows women perform 2.5× more unpaid care work; Target 5.4 calls for public services, infrastructure, and shared domestic responsibility.' },
+        { tag: 'PARENTAL LEAVE', q: 'Why does non-transferable ("use-it-or-lose-it") paternity leave advance workplace gender equality?', options: ['It normalizes caregiving by fathers and reduces hiring and promotion bias against women', 'It cancels maternity leave benefits', 'It lowers household financial stability', 'It applies only to senior executives'], correct: 0, rationale: 'Shared parental leave balances caregiving responsibilities at home and reduces statistical discrimination against women at work.' },
+        { tag: 'GLOBAL PAY GAP', q: 'According to UN and ILO estimates, roughly how much do women earn on average for every dollar earned by men globally?', options: ['About 77 to 80 cents on the dollar (a ~20% global gender pay gap)', 'Exactly $1.05 on the dollar across all industries', '50 cents on the dollar in every nation', '99.5 cents on the dollar globally'], correct: 0, rationale: 'ILO and UN Women estimates show women earn roughly 77–80 cents for every dollar earned by men, with wider gaps for mothers.' }
+      ],
+      2: [
+        { tag: 'CEDAW TREATY', q: 'What is CEDAW, adopted by the UN General Assembly in 1979?', options: ['The Convention on the Elimination of All Forms of Discrimination Against Women (International Bill of Rights for Women)', 'A global maritime trade tariff agreement', 'A telecommunications satellite treaty', 'A banking reserve regulation'], correct: 0, rationale: 'CEDAW is the foundational international bill of rights for women’s legal and substantive equality.' },
+        { tag: 'TARGETS 5.2 & 5.3', q: 'Which pair of commitments is directly established by UN SDG Targets 5.2 and 5.3?', options: ['Eliminating all violence against women and girls, and ending child, early and forced marriage and FGM', 'Expanding highway toll roads and industrial tariffs', 'Standardizing university exam curves', 'Increasing export crop subsidies'], correct: 0, rationale: 'Target 5.2 eliminates all forms of violence against women and girls, while Target 5.3 commits to ending child/forced marriage and FGM.' },
+        { tag: 'TARGET 5.a • PROPERTY RIGHTS', q: 'Under UN SDG Target 5.a, what legal reforms advance women’s economic empowerment?', options: ['Giving women equal rights to economic resources, land ownership, financial services, and inheritance', 'Requiring a male co-signer for business bank accounts', 'Offering lower minimum wages for women', 'Taxing women-led enterprises at higher rates'], correct: 0, rationale: 'Target 5.a mandates legal reforms granting women equal ownership and control over land, property, inheritance, and financial services.' },
+        { tag: 'TARGET 5.1 • NON-DISCRIMINATION', q: 'What is the foundational mandate of UN SDG Target 5.1?', options: ['End all forms of discrimination against all women and girls everywhere', 'Focus only on urban corporate wage disclosures', 'Establish voluntary clubs in high-income nations', 'Review discriminatory laws once every 25 years'], correct: 0, rationale: 'Target 5.1 commits all nations to ending every form of legal and systemic discrimination against women and girls.' }
+      ],
+      3: [
+        { tag: 'TARGET 5.b • AI FAIRNESS', q: 'Why is increasing women’s representation in AI (currently ~22% globally) critical for gender equality?', options: ['Diverse engineering teams prevent gender bias in hiring, credit-scoring, and healthcare algorithms', 'AI models cannot run on servers without gender tags', 'Women are barred from open-source repositories', 'Algorithmic bias only occurs on paper forms'], correct: 0, rationale: 'When women are underrepresented in AI design, historical datasets can embed bias into hiring, lending, and medical tools.' },
+        { tag: 'TARGET 5.b • DIGITAL DIVIDE', q: 'In low- and middle-income countries, what keeps over 250 million fewer women than men connected to mobile internet?', options: ['Handset affordability, digital literacy gaps, and online safety concerns', 'Laws banning women from buying SIM cards', 'Satellite signals that work only during daytime', 'Excess free rural Wi-Fi hotspots'], correct: 0, rationale: 'GSMA and UN data show cost, digital skills, and online safety are primary barriers to closing the Target 5.b digital gender gap.' },
+        { tag: 'UNESCO STEM DATA', q: 'Approximately what share of the world’s scientific researchers in R&D are women according to UNESCO?', options: ['Around 31% (less than one-third globally)', 'Over 68% of global patent holders', 'Exactly 55% across all engineering fields', 'Under 3% worldwide'], correct: 0, rationale: 'UNESCO figures show women account for roughly 31% of global researchers, underscoring the need to strengthen the STEM pipeline.' },
+        { tag: 'MSME CREDIT GAP', q: 'What is the estimated unmet global financing gap faced by women-owned micro, small, and medium enterprises (MSMEs)?', options: ['Approximately $1.7 trillion in unmet credit demand', 'Around $50 million globally', 'Zero, as women receive 60% of venture capital', 'Roughly $10 billion in tourism only'], correct: 0, rationale: 'IFC estimates a $1.7 trillion credit shortfall for women-owned MSMEs, making Target 5.a & 9.3 financial inclusion vital.' }
+      ],
+      4: [
+        { tag: 'TARGET 5.5 • LEADERSHIP', q: 'What does UN SDG Target 5.5 require regarding women’s participation in decision-making?', options: ['Full and effective participation and equal opportunities for leadership at all levels of political, economic, and public life', 'Advisory-only roles in local community clubs', 'Quotas restricted to non-profit groups', 'Voluntary corporate pledges without accountability'], correct: 0, rationale: 'Target 5.5 guarantees equal leadership opportunities in parliaments, local governance, executive boards, and public institutions.' },
+        { tag: 'PARLIAMENTARY PARITY', q: 'Roughly what share of national parliamentary seats globally are held by women according to UN Women data?', options: ['Around 26.9% globally', 'Exactly 50.0% worldwide', 'Over 65% in every region', 'Less than 5% globally'], correct: 0, rationale: 'Women hold roughly 26.9% of national parliamentary seats globally, showing significant progress still needed for parity.' },
+        { tag: 'BEIJING PLATFORM (1995)', q: 'Which 1995 UN conference produced the landmark global blueprint for women’s rights and gender equality?', options: ['The Fourth World Conference on Women in Beijing (Beijing Declaration and Platform for Action)', 'The Rio Earth Summit on Forestry', 'The Geneva Telecommunications Forum', 'The Stockholm Industrial Convention'], correct: 0, rationale: 'Adopted by 189 governments in 1995, the Beijing Declaration and Platform for Action directly shaped UN SDG 5.' },
+        { tag: 'SPONSORSHIP & PIPELINE', q: 'How does active "sponsorship" help close the leadership gap in workplaces?', options: ['Sponsors actively advocate for women’s promotions and high-visibility roles in leadership decisions', 'Sponsors complete assignments on behalf of employees', 'Sponsors avoid giving feedback', 'There is no difference from casual advice'], correct: 0, rationale: 'Advocacy for first-level management and executive promotions repairs the "broken rung" in leadership pipelines.' }
+      ],
+      5: [
+        { tag: 'TARGET 5.6 • HEALTH & RIGHTS', q: 'Which two international frameworks are explicitly cited in UN SDG Target 5.6 on reproductive health and rights?', options: ['The ICPD Programme of Action and the Beijing Platform for Action', 'The Kyoto Protocol and Bretton Woods Accord', 'The Geneva Maritime Convention and Montreal Treaty', 'The Vienna Trade Charter and Doha Agreement'], correct: 0, rationale: 'Target 5.6 ensures universal access to sexual and reproductive health and reproductive rights per the ICPD and Beijing frameworks.' },
+        { tag: 'INDICATOR 5.c.1 • BUDGETING', q: 'What does UN SDG Indicator 5.c.1 measure across governments worldwide?', options: ['Whether countries have systems to track and allocate public budgets for gender equality and women’s empowerment', 'The number of retail malls in capital cities', 'Corporate tax rebates for heavy factories', 'Total length of national toll highways'], correct: 0, rationale: 'Indicator 5.c.1 tracks transparent gender-responsive budgeting systems that fund gender equality policies.' },
+        { tag: 'GDP EQUALITY DIVIDEND', q: 'According to McKinsey Global Institute and UN economic research, how much could advancing women’s equality add to annual global GDP?', options: ['Between $12 trillion and $28 trillion in additional annual global GDP', 'Less than $100 million worldwide', 'It would shrink global output by 10%', 'Only $5 billion in tourism'], correct: 0, rationale: 'Closing gender gaps in labor force participation, leadership, and STEM unlocks $12T–$28T in annual economic growth.' },
+        { tag: 'EDUCATION PARITY', q: 'Why is secondary and higher education completion for girls one of the highest-return investments in equality?', options: ['It raises lifetime earnings, improves maternal and child health, and expands civic decision-making agency', 'It lowers lifetime earning potential', 'It only benefits a single year', 'Higher education has no social impact'], correct: 0, rationale: 'Quality education strengthens economic independence, health outcomes, and leadership across generations.' }
+      ]
+    };
+
+    function buildMultiverseCatalog() {
+      const catalog = {};
+      UNIVERSES_META.forEach(u => {
+        const seeds = GENDER_EQUALITY_SEEDS[u.id];
+        const levels = [];
+        for (let l = 0; l < 20; l++) {
+          const questions = [];
+          for (let q = 0; q < 10; q++) {
+            const seed = seeds[(l * 3 + q) % seeds.length];
+            const qNum = (u.id - 1) * 200 + l * 10 + q + 1;
+            const shift = (l + q) % 4;
+            const opts = seed.options.map((_, i) => seed.options[(i + shift) % 4]);
+            const corr = (seed.correct - shift + 4) % 4;
+            questions.push({
+              qid: `GE-${String(qNum).padStart(4, '0')}`,
+              tag: `${seed.tag} • #${qNum}`,
+              q: l === 0 ? seed.q : `[Gender Equality Quiz #${qNum}] ${seed.q}`,
+              options: opts,
+              correct: corr,
+              rationale: seed.rationale,
+              marks: 25 + u.id * 5,
+              coins: 12 + u.id * 3
+            });
+          }
+          levels.push({
+            id: `u${u.id}-l${l + 1}`,
+            universeId: u.id,
+            levelNum: l + 1,
+            title: `Level ${u.id}.${l + 1} • Gender Equality`,
+            questions,
+            bonusMarks: 100 + u.id * 20,
+            bonusCoins: 40 + u.id * 10
+          });
+        }
+        catalog[u.id] = { meta: u, levels };
+      });
+      return catalog;
+    }
+
+    const MULTIVERSE = buildMultiverseCatalog();
+
+    // ==================== SDG 5 & 9 EXPLORER & COMMUNITY DATA ====================
+    const EXPLORER_DATA = {
+      sdg5: [
+        { code: 'Target 5.1 & 5.2', color: '#FF3A21', title: 'End Discrimination & Violence', stat: '1 in 3 women globally experience physical or sexual violence in their lifetime.', action: 'Enforce comprehensive legal protections, workplace anti-harassment standards, and survivor-centered support systems.' },
+        { code: 'Target 5.4 & 5.5', color: '#FF3A21', title: 'Care Recognition & Leadership Parity', stat: 'Women perform 76% of total unpaid care hours and hold ~26.9% of parliamentary seats.', action: 'Invest in public childcare infrastructure, paid parental leave, and gender-balanced executive and legislative boards.' },
+        { code: 'Target 5.a & 5.b', color: '#FF3A21', title: 'Economic Rights & Enabling Tech', stat: 'Over 250 million fewer women than men use mobile internet in low- and middle-income countries.', action: 'Reform inheritance and property laws while expanding affordable ICT access and digital literacy for women and girls.' }
+      ],
+      sdg9: [
+        { code: 'Target 9.1 & 9.2', color: '#FD6925', title: 'Resilient Infrastructure & Industry', stat: '1.2 billion people still lack reliable access to all-season roads and resilient utility networks.', action: 'Build climate-resilient transport, clean energy grids, and sustainable manufacturing hubs creating decent jobs.' },
+        { code: 'Target 9.3 & 9.4', color: '#FD6925', title: 'MSME Finance & Clean Retrofitting', stat: 'Small and medium enterprises represent ~90% of businesses globally yet face acute credit bottlenecks.', action: 'Expand blended finance, green technology transfer, and resource-efficient industrial upgrading.' },
+        { code: 'Target 9.5 & 9.c', color: '#FD6925', title: 'Scientific R&D & Universal ICT', stat: 'Global R&D spending reached 1.93% of GDP, yet least-developed countries lag below 0.3%.', action: 'Boost public-private R&D investment and achieve universal, affordable broadband connectivity.' }
+      ],
+      nexus: [
+        { code: 'Nexus Pillar 1 • 5.b × 9.5', color: '#FF3A21', title: 'Closing the STEM & AI Gender Gap', stat: 'Women make up only ~22% of AI professionals and ~31% of scientific researchers globally.', action: 'Eliminate algorithmic bias and boost R&D innovation by funding women-led STEM fellowships and patent incubators.' },
+        { code: 'Nexus Pillar 2 • 5.4 × 9.1', color: '#FD6925', title: 'Gender-Responsive Infrastructure', stat: 'Safe, well-lit public transit increases women’s labor force participation by up to 16% in urban hubs.', action: 'Include women engineers and commuters in designing transit, water, and clean-energy infrastructure.' },
+        { code: 'Nexus Pillar 3 • 5.a × 9.3', color: '#FF3A21', title: 'Capital for Women Industrialists', stat: 'Closing the $1.7T credit gap for women-owned MSMEs unlocks trillions in sustainable industrial growth.', action: 'Deploy gender-lens venture funds, collateral-free fintech lending, and inclusive supply-chain procurement.' }
+      ]
+    };
+
+    const DEFAULT_IDEAS = [
+      { id: 1, title: 'SafeTransit AI Commuter Network', category: 'Nexus', desc: 'Crowdsourced street-lighting and transit safety mapping designed by women urban planners to boost night-shift mobility.', votes: 42 },
+      { id: 2, title: 'Zero-Collateral FinTech for Women Makers', category: 'SDG 5', desc: 'Alternative cash-flow credit scoring helping women micro-manufacturers access clean-tech equipment loans.', votes: 37 },
+      { id: 3, title: 'Rural Solar Broadband & STEM Labs', category: 'SDG 9', desc: 'Off-grid solar community connectivity hubs offering coding, robotics, and patent incubation for rural girls.', votes: 51 },
+      { id: 4, title: 'Care-Coop Industrial Park Model', category: 'Nexus', desc: 'Co-locating accredited early-childhood care centers inside green manufacturing and R&D campuses.', votes: 29 }
+    ];
+
+    // ==================== COIN ARMORY ====================
+    const ARMORY_ITEMS = [
+      { id: 'pack_skip_3', name: 'Skip Question Pack (x3)', type: 'SKIP', cost: 80, icon: 'fast-forward', color: 'text-amber-400', desc: 'Adds +3 Question Skips so you can skip a tough Gender Equality question and still claim its marks!' },
+      { id: 'pack_play_bonus', name: 'Play a Bonus Equality Question', type: 'PLAY', cost: 20, icon: 'play-circle', color: 'text-cyan-400', desc: 'Play an extra Gender Equality bonus question right now for +80 Marks & +45 Coins.' },
+      { id: 'power_double_coins', name: 'Double Coins Power (2x)', type: 'POWER', cost: 160, icon: 'coins', color: 'text-amber-400', desc: 'Permanent power: earn 2x Coins on every Gender Equality question you answer.' },
+      { id: 'power_aegis_shield', name: 'Extra Shields Power (+2)', type: 'POWER', cost: 140, icon: 'shield-plus', color: 'text-emerald-400', desc: 'Permanent power: start every quiz with 5 Shields instead of 3.' },
+      { id: 'power_chrono_boost', name: 'Extra Time Power (+30s)', type: 'POWER', cost: 120, icon: 'timer', color: 'text-pink-400', desc: 'Permanent power: get 75 seconds per question instead of 45 seconds.' },
+      { id: 'power_free_5050', name: 'Free 50/50 Scanner Power', type: 'POWER', cost: 190, icon: 'sparkles', color: 'text-purple-400', desc: 'Permanent power: use 50/50 to remove 2 wrong options for free.' }
+    ];
+
+    // ==================== REAL-PLAYER STORAGE (ZERO AI BOTS IN LEADERBOARD OR FRIENDS) ====================
+    const USERS_KEY = 'weq_unified_players_v1';
+    const SESSION_KEY = 'weq_unified_session_v1';
+    const CHATS_KEY = 'weq_unified_chats_v1';
+    const IDEAS_KEY = 'weq_unified_ideas_v1';
+    const GEMINI_KEY_STORAGE = 'weq_unified_gemini_key_v1';
+
+    let authMode = 'login';
+    let selectedAuthAvatar = AVATARS[0].id;
+    let currentUser = null;
+    let currentTab = 'universes';
+    let activeUniverseId = 1;
+    let activeExplorerTab = 'sdg5';
+    let lbSortMode = 'recent';
+    let selectedFriendCode = null;
+    let toastTimer = null;
+    let parityBonusGiven = false;
+
+    let activeQuiz = {
+      level: null,
+      isBonus: false,
+      qIndex: 0,
+      selectedOption: null,
+      answered: false,
+      score: 0,
+      marksEarnedSession: 0,
+      coinsEarnedSession: 0,
+      shields: 3,
+      eliminated: [],
+      timerSec: 45,
+      timerInterval: null
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#FF3A21', '#FD6925', '#00f5d4', '#fee440', '#00bbf9'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.7) * 14,
+        size: Math.random() * 7 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1
+      }));
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let any = false;
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.alpha -= 0.018;
+          if (p.alpha > 0) {
+            any = true;
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+        if (any) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      step();
+    }
+
+    function getAllPlayersMap() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function savePlayerToDB(player) {
+      const db = getAllPlayersMap();
+      db[player.username.toLowerCase()] = player;
+      localStorage.setItem(USERS_KEY, JSON.stringify(db));
+      localStorage.setItem(SESSION_KEY, player.username.toLowerCase());
+    }
+
+    function makeUniqueFriendCode(username, db) {
+      let sum = 0;
+      for (let i = 0; i < username.length; i++) {
+        sum = (sum * 37 + username.charCodeAt(i)) % 9000;
+      }
+      let code = `WEQ-${1000 + sum}`;
+      const existing = new Set(Object.values(db).map(p => p.friendCode));
+      while (existing.has(code)) {
+        code = `WEQ-${Math.floor(1000 + Math.random() * 9000)}`;
+      }
+      return code;
+    }
+
+    function formatLastPlayed(ts) {
+      if (!ts) return 'Has not played a quiz yet';
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      const d = new Date(ts);
+      const exact = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      if (diffSec < 60) return `Played just now (${exact})`;
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return `Played ${mins}m ago (${exact})`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `Played ${hrs}h ago (${exact})`;
+      return `Played ${d.toLocaleDateString()} (${exact})`;
+    }
+
+    // ==================== AUTHENTICATION (BUG-FREE) ====================
+    function initAuthScreen() {
+      document.getElementById('auth-avatar-grid').innerHTML = AVATARS.map(av => `
+        <button type="button" onclick="selectAuthAvatar('${av.id}', '${av.name}')"
+          class="p-1 rounded-xl border-2 transition cursor-pointer ${selectedAuthAvatar === av.id ? 'border-[#FF3A21] dark:border-cyan-400 scale-105 bg-[#FF3A21]/10' : 'border-transparent opacity-70 hover:opacity-100'}" title="${av.name}">
+          ${renderAvatarSVG(av.id, 'w-full aspect-square')}
+        </button>
+      `).join('');
+    }
+
+    function selectAuthAvatar(id, name) {
+      selectedAuthAvatar = id;
+      document.getElementById('auth-avatar-name').textContent = name;
+      initAuthScreen();
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('auth-error').classList.add('hidden');
+      const loginTab = document.getElementById('tab-login');
+      const regTab = document.getElementById('tab-register');
+      const btn = document.getElementById('auth-submit-btn');
+      if (mode === 'login') {
+        loginTab.className = 'py-2 text-xs font-bold rounded-lg bg-white dark:bg-slate-800 text-[#FF3A21] dark:text-cyan-300 shadow-xs transition';
+        regTab.className = 'py-2 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+        btn.innerHTML = `<i data-lucide="fingerprint" class="w-4 h-4"></i><span>Login to Equality Quest</span>`;
+      } else {
+        regTab.className = 'py-2 text-xs font-bold rounded-lg bg-white dark:bg-slate-800 text-[#FF3A21] dark:text-cyan-300 shadow-xs transition';
+        loginTab.className = 'py-2 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+        btn.innerHTML = `<i data-lucide="user-plus" class="w-4 h-4"></i><span>Create Real Player Account</span>`;
+      }
+      refreshIcons();
+    }
+
+    function quickDemoFill() {
+      const db = getAllPlayersMap();
+      const firstKey = Object.keys(db)[0];
+      if (firstKey) {
+        const p = db[firstKey];
+        document.getElementById('auth-username').value = p.username;
+        document.getElementById('auth-login-code').value = p.loginCode;
+        document.getElementById('auth-password').value = p.password;
+        switchAuthMode('login');
+      } else {
+        document.getElementById('auth-username').value = 'PlayerOne';
+        document.getElementById('auth-login-code').value = '1234';
+        document.getElementById('auth-password').value = '1234';
+        switchAuthMode('register');
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const rawName = document.getElementById('auth-username').value.trim();
+      const pin = document.getElementById('auth-login-code').value.trim();
+      const pass = document.getElementById('auth-password').value;
+      const errEl = document.getElementById('auth-error');
+      const key = rawName.toLowerCase();
+      const db = getAllPlayersMap();
+
+      if (!/^\d{4}$/.test(pin)) {
+        errEl.textContent = 'Security PIN must be a 4-digit number (e.g. 1234).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (authMode === 'login') {
+        if (!db[key]) {
+          errEl.textContent = 'No player account found with that username. Switch to "Create Player Account" first.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (db[key].loginCode !== pin || db[key].password !== pass) {
+          errEl.textContent = 'Incorrect 4-digit PIN or Password.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        currentUser = db[key];
+        currentUser.lastActiveAt = Date.now();
+        savePlayerToDB(currentUser);
+      } else {
+        if (db[key]) {
+          errEl.textContent = 'That username is already taken. Choose another username or log in.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        currentUser = {
+          username: rawName,
+          loginCode: pin,
+          password: pass,
+          friendCode: makeUniqueFriendCode(rawName, db),
+          avatar: selectedAuthAvatar,
+          marks: 0,
+          coins: 300,
+          skipTokens: 1,
+          unlockedPowers: [],
+          completedLevels: [],
+          solvedQids: [],
+          totalAnswered: 0,
+          totalCorrect: 0,
+          friendCodes: [],
+          upvotedIdeas: [],
+          lastPlayedAt: null,
+          lastActiveAt: Date.now()
+        };
+        savePlayerToDB(currentUser);
+      }
+
+      errEl.classList.add('hidden');
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      initAetherGreeting();
+      refreshUI();
+      switchTab(currentTab);
+      showToast(`Welcome, ${currentUser.username}! Friend Code: ${currentUser.friendCode}`);
+    }
+
+    function logoutUser() {
+      clearInterval(activeQuiz.timerInterval);
+      localStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      selectedFriendCode = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-gate').classList.remove('hidden');
+      document.getElementById('auth-password').value = '';
+    }
+
+    // ==================== NAVIGATION & HUD ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`view-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === tab;
+        btn.classList.toggle('bg-[#FF3A21]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+      });
+
+      if (tab === 'friends') renderFriendsAndChat();
+      if (tab === 'leaderboard') renderLeaderboard();
+      if (tab === 'nexus') {
+        renderExplorerCards();
+        updateSimulator();
+        renderCommunityIdeas();
+      }
+      refreshIcons();
+    }
+
+    function getRealPlayersSorted(mode = 'recent') {
+      const players = Object.values(getAllPlayersMap());
+      if (mode === 'recent') {
+        return players.sort((a, b) => (b.lastPlayedAt || 0) - (a.lastPlayedAt || 0) || (b.marks || 0) - (a.marks || 0));
+      }
+      return players.sort((a, b) => (b.marks || 0) - (a.marks || 0) || (b.lastPlayedAt || 0) - (a.lastPlayedAt || 0));
+    }
+
+    function refreshUI() {
+      if (!currentUser) return;
+      savePlayerToDB(currentUser);
+
+      const rankList = getRealPlayersSorted('marks');
+      const myRank = rankList.findIndex(p => p.username.toLowerCase() === currentUser.username.toLowerCase()) + 1;
+      const levelNum = Math.floor((currentUser.marks || 0) / 300) + 1;
+
+      document.getElementById('hud-avatar').innerHTML = renderAvatarSVG(currentUser.avatar, 'w-full h-full');
+      document.getElementById('hud-username').textContent = currentUser.username;
+      document.getElementById('hud-friend-code-mini').textContent = currentUser.friendCode;
+      document.getElementById('hud-rank-label').textContent = `LVL ${levelNum} • Rank #${Math.max(1, myRank)} of ${rankList.length}`;
+      document.getElementById('hud-coins').textContent = (currentUser.coins || 0).toLocaleString();
+      document.getElementById('hud-marks').textContent = (currentUser.marks || 0).toLocaleString();
+
+      const solved = (currentUser.solvedQids || []).length;
+      document.getElementById('stat-solved').textContent = `${solved} / 1000`;
+      const acc = currentUser.totalAnswered > 0 ? Math.round((currentUser.totalCorrect / currentUser.totalAnswered) * 100) : 100;
+      document.getElementById('stat-accuracy').textContent = `${acc}%`;
+      document.getElementById('stat-powers-count').textContent = `${(currentUser.unlockedPowers || []).length} Active`;
+
+      renderUniverses();
+      renderExplorerCards();
+      renderCommunityIdeas();
+      renderArmory();
+      renderLeaderboard();
+      renderFriendsAndChat();
+      renderAvatarStudio();
+      refreshIcons();
+    }
+
+    // ==================== 5 UNIVERSES (GENDER EQUALITY ONLY) ====================
+    function selectUniverse(id) {
+      activeUniverseId = id;
+      renderUniverses();
+      refreshIcons();
+    }
+
+    function renderUniverses() {
+      document.getElementById('universe-tabs').innerHTML = UNIVERSES_META.map(u => {
+        const selected = u.id === activeUniverseId;
+        const cleared = MULTIVERSE[u.id].levels.filter(l => (currentUser.completedLevels || []).includes(l.id)).length;
+        return `
+          <button type="button" onclick="selectUniverse(${u.id})"
+            class="p-3 rounded-2xl border text-left transition cursor-pointer ${selected ? 'glass-card-active bg-slate-100 dark:bg-slate-900/90' : 'bg-slate-100/60 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-slate-400'}">
+            <div class="flex justify-between text-[10px] font-mono mb-1">
+              <span class="text-[#FF3A21] dark:text-cyan-300 font-bold">${u.code}</span>
+              <span class="text-slate-500 dark:text-slate-400">${cleared}/20</span>
+            </div>
+            <div class="text-xs font-bold truncate">${u.name}</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">200 Equality Quizzes</div>
+          </button>
+        `;
+      }).join('');
+
+      const activeU = MULTIVERSE[activeUniverseId];
+      document.getElementById('active-universe-banner').innerHTML = `
+        <div>
+          <span class="text-[10px] font-mono uppercase text-[#FF3A21] dark:text-cyan-300 font-bold">${activeU.meta.code} • GENDER EQUALITY TOPIC LOCKED</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold">${activeU.meta.name}</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">${activeU.meta.subtitle}</p>
+        </div>
+        <button type="button" onclick="playBonusQuestion()" class="neon-btn px-4 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shrink-0 cursor-pointer">
+          <i data-lucide="play-circle" class="w-4 h-4"></i> Play Bonus Equality Quiz (20 Coins)
+        </button>
+      `;
+
+      document.getElementById('universe-levels-grid').innerHTML = activeU.levels.map((lvl, idx) => {
+        const cleared = (currentUser.completedLevels || []).includes(lvl.id);
+        const unlocked = idx === 0 || (currentUser.completedLevels || []).includes(activeU.levels[idx - 1].id);
+        const totalMarks = lvl.questions.reduce((s, q) => s + q.marks, 0);
+        return `
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 border ${cleared ? 'border-emerald-500/45' : unlocked ? 'border-[#FF3A21]/40 dark:border-cyan-400/40' : 'border-slate-300 dark:border-slate-800 opacity-60'}">
+            <div>
+              <div class="flex justify-between text-[10px] font-mono mb-1">
+                <span class="${cleared ? 'text-emerald-600 dark:text-emerald-400' : unlocked ? 'text-[#FF3A21] dark:text-cyan-300' : 'text-slate-500'} font-bold">
+                  ${cleared ? 'CLEARED ✓' : unlocked ? 'UNLOCKED' : 'LOCKED'}
+                </span>
+                <span class="text-amber-600 dark:text-amber-300 font-bold">+${totalMarks} Marks</span>
+              </div>
+              <h4 class="text-sm font-bold">${lvl.title}</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">10 Questions • +${lvl.bonusCoins} Bonus Coins</p>
+            </div>
+            <button type="button" onclick="startQuizLevel('${lvl.id}')" ${!unlocked ? 'disabled' : ''}
+              class="w-full py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${cleared ? 'bg-slate-200 dark:bg-slate-800 hover:opacity-90 text-emerald-700 dark:text-emerald-300' : unlocked ? 'neon-btn' : 'bg-slate-200 dark:bg-slate-900 text-slate-400 dark:text-slate-600 cursor-not-allowed'}">
+              ${cleared ? 'Play Again' : unlocked ? 'Start Quiz' : 'Complete Previous'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== SDG 5 & 9 EXPLORER, SIMULATOR & COMMUNITY ====================
+    function selectExplorerTab(tab) {
+      activeExplorerTab = tab;
+      document.querySelectorAll('.ex-tab').forEach(btn => {
+        const active = btn.getAttribute('data-ex') === tab;
+        btn.className = active
+          ? `ex-tab px-3.5 py-2 rounded-xl text-xs font-bold ${tab === 'sdg9' ? 'bg-[#FD6925]' : 'bg-[#FF3A21]'} text-white cursor-pointer`
+          : 'ex-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer';
+      });
+      renderExplorerCards();
+    }
+
+    function renderExplorerCards() {
+      const items = EXPLORER_DATA[activeExplorerTab] || EXPLORER_DATA.sdg5;
+      document.getElementById('explorer-cards').innerHTML = items.map(item => `
+        <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg text-white font-bold text-[11px] mb-2.5" style="background:${item.color};">${item.code}</span>
+            <h3 class="font-display text-base font-bold mb-2">${item.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200/70 dark:border-slate-800">📊 ${item.stat}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+            <span class="text-[10px] font-mono uppercase text-slate-500 block mb-0.5">Action Lever</span>
+            <p class="text-xs text-slate-700 dark:text-slate-300">${item.action}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getSimMetrics() {
+      const stem = Number(document.getElementById('sim-stem').value);
+      const credit = Number(document.getElementById('sim-credit').value);
+      const digital = Number(document.getElementById('sim-digital').value);
+      const infra = Number(document.getElementById('sim-infra').value);
+      const stemNorm = ((stem - 15) / 45) * 100;
+      const eq = Math.round(stemNorm * 0.3 + credit * 0.25 + digital * 0.2 + infra * 0.25);
+      const inn = Math.round(stemNorm * 0.35 + credit * 0.3 + digital * 0.2 + infra * 0.15);
+      const avg = (eq + inn) / 2;
+      const gdp = (1.5 + (avg / 100) * 10.5).toFixed(1);
+      const startups = (0.5 + (inn / 100) * 4.5).toFixed(1);
+      return { stem, credit, digital, infra, eq, inn, gdp, startups };
+    }
+
+    function updateSimulator() {
+      const m = getSimMetrics();
+      document.getElementById('sim-val-stem').textContent = `${m.stem}%`;
+      document.getElementById('sim-val-credit').textContent = `${m.credit}%`;
+      document.getElementById('sim-val-digital').textContent = `${m.digital}%`;
+      document.getElementById('sim-val-infra').textContent = `${m.infra}%`;
+      document.getElementById('sim-score-eq').textContent = `${m.eq}%`;
+      document.getElementById('sim-score-in').textContent = `${m.inn}%`;
+      document.getElementById('sim-gdp').textContent = `+$${m.gdp}T`;
+      document.getElementById('sim-bar-gdp').style.width = `${Math.min(100, Math.round((m.gdp / 12) * 100))}%`;
+      document.getElementById('sim-startups').textContent = `+${m.startups}M`;
+      document.getElementById('sim-bar-startups').style.width = `${Math.min(100, Math.round((m.startups / 5) * 100))}%`;
+    }
+
+    function applySimPreset(preset) {
+      if (preset === 'baseline') {
+        document.getElementById('sim-stem').value = 31;
+        document.getElementById('sim-credit').value = 35;
+        document.getElementById('sim-digital').value = 62;
+        document.getElementById('sim-infra').value = 40;
+        updateSimulator();
+        showToast('Loaded 2025 Global Baseline indicators.');
+      } else {
+        document.getElementById('sim-stem').value = 52;
+        document.getElementById('sim-credit').value = 90;
+        document.getElementById('sim-digital').value = 96;
+        document.getElementById('sim-infra').value = 88;
+        updateSimulator();
+        if (!parityBonusGiven && currentUser) {
+          parityBonusGiven = true;
+          currentUser.marks += 25;
+          refreshUI();
+          showToast('Simulated 2030 Parity Targets! +25 Marks earned.');
+        } else {
+          showToast('Loaded 2030 Parity Targets!');
+        }
+      }
+    }
+
+    function analyzeSimulatorWithAI() {
+      const m = getSimMetrics();
+      switchTab('aether');
+      askAetherPreset(`Analyze my SDG 5 & 9 Impact Simulator: STEM=${m.stem}%, Founder Credit=${m.credit}%, Digital=${m.digital}%, Safe Transit & Care=${m.infra}%. Equality Score=${m.eq}%, Innovation Index=${m.inn}%, GDP Dividend=+$${m.gdp}T.`);
+    }
+
+    function getIdeasList() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(IDEAS_KEY));
+        return Array.isArray(stored) && stored.length ? stored : DEFAULT_IDEAS;
+      } catch (_) {
+        return DEFAULT_IDEAS;
+      }
+    }
+
+    function saveIdeasList(list) {
+      localStorage.setItem(IDEAS_KEY, JSON.stringify(list));
+    }
+
+    function renderCommunityIdeas() {
+      const list = getIdeasList();
+      const upvoted = new Set((currentUser && currentUser.upvotedIdeas) || []);
+      document.getElementById('community-ideas-grid').innerHTML = list.map(idea => {
+        const voted = upvoted.has(idea.id);
+        const badgeCls = idea.category === 'SDG 5' ? 'bg-[#FF3A21]' : idea.category === 'SDG 9' ? 'bg-[#FD6925]' : 'bg-cyan-600';
+        return `
+          <div class="p-4 rounded-2xl bg-slate-100/85 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md ${badgeCls} text-white font-bold text-[10px]">${escapeHTML(idea.category)}</span>
+                <button type="button" onclick="upvoteCommunityIdea(${idea.id})"
+                  class="px-2.5 py-1 rounded-lg border text-xs font-extrabold cursor-pointer ${voted ? 'border-[#FF3A21] bg-[#FF3A21]/15 text-[#FF3A21]' : 'border-slate-300 dark:border-slate-700 hover:border-[#FF3A21]'}">
+                  ▲ ${idea.votes}
+                </button>
+              </div>
+              <h4 class="font-display font-bold text-sm">${escapeHTML(idea.title)}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${escapeHTML(idea.desc)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function upvoteCommunityIdea(id) {
+      if (!currentUser) return;
+      currentUser.upvotedIdeas = currentUser.upvotedIdeas || [];
+      if (currentUser.upvotedIdeas.includes(id)) {
+        showToast('You already upvoted this solution!');
+        return;
+      }
+      const list = getIdeasList();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      item.votes += 1;
+      saveIdeasList(list);
+      currentUser.upvotedIdeas.push(id);
+      currentUser.marks += 10;
+      refreshUI();
+      showToast('+10 Marks for supporting an inclusive solution!');
+    }
+
+    function draftIdeaWithAI() {
+      const drafts = [
+        { title: 'Women-Led Clean-Tech Microgrid Co-ops', cat: 'Nexus', desc: 'Training women engineers to deploy and manage solar microgrids for rural clinics, schools, and women-owned workshops (Targets 5.a, 5.b & 9.1).' },
+        { title: 'Algorithmic Fairness & AI Lab for Girls', cat: 'SDG 5', desc: 'Open-source AI fellowship equipping young women to audit hiring and credit-scoring models for gender equity (Targets 5.b & 9.5).' },
+        { title: 'SafeTransit & Childcare Industrial Corridors', cat: 'SDG 9', desc: 'Pairing well-lit rapid transit stops with accredited early-childhood care hubs at sustainable manufacturing parks (Targets 5.4 & 9.1).' }
+      ];
+      const pick = drafts[Math.floor(Math.random() * drafts.length)];
+      document.getElementById('pitch-title').value = pick.title;
+      document.getElementById('pitch-cat').value = pick.cat;
+      document.getElementById('pitch-desc').value = pick.desc;
+      showToast('✨ AI drafted a solution! Click Publish Idea to earn +30 Marks.');
+    }
+
+    function submitCommunityIdea(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const title = document.getElementById('pitch-title').value.trim();
+      const cat = document.getElementById('pitch-cat').value;
+      const desc = document.getElementById('pitch-desc').value.trim();
+      if (!title || !desc) return;
+
+      const list = getIdeasList();
+      const newId = Date.now();
+      list.unshift({ id: newId, title, category: cat, desc, votes: 1 });
+      saveIdeasList(list);
+
+      currentUser.upvotedIdeas = currentUser.upvotedIdeas || [];
+      currentUser.upvotedIdeas.push(newId);
+      currentUser.marks += 30;
+
+      document.getElementById('pitch-title').value = '';
+      document.getElementById('pitch-desc').value = '';
+      refreshUI();
+      showToast('Published solution! +30 Marks added.');
+    }
+
+    // ==================== COIN ARMORY ====================
+    function renderArmory() {
+      document.getElementById('armory-coin-balance').textContent = `${(currentUser.coins || 0).toLocaleString()} Coins • Skips Left: ${currentUser.skipTokens || 0}`;
+      document.getElementById('powers-shop-grid').innerHTML = ARMORY_ITEMS.map(item => {
+        const owned = item.type === 'POWER' && (currentUser.unlockedPowers || []).includes(item.id);
+        return `
+          <div class="rounded-2xl p-5 bg-slate-100/85 dark:bg-slate-950/80 border ${owned ? 'border-emerald-400/50' : 'border-slate-200 dark:border-slate-800'} flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center ${item.color}">
+                  <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-bold">${item.type}</span>
+              </div>
+              <h3 class="font-display font-bold text-base">${item.name}</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${item.desc}</p>
+            </div>
+            <button type="button" onclick="buyArmoryItem('${item.id}')" ${owned ? 'disabled' : ''}
+              class="w-full py-3 rounded-xl text-xs uppercase tracking-wider font-extrabold cursor-pointer ${owned ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-600 dark:text-emerald-300' : 'neon-btn'}">
+              ${owned ? 'UNLOCKED ✓' : `Buy (${item.cost} Coins)`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buyArmoryItem(id) {
+      const item = ARMORY_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      if (item.type === 'POWER' && (currentUser.unlockedPowers || []).includes(id)) return;
+      if ((currentUser.coins || 0) < item.cost) {
+        showToast(`Need ${item.cost} Coins! Earn more Coins in Gender Equality quizzes.`);
+        return;
+      }
+      if (id === 'pack_play_bonus') {
+        playBonusQuestion();
+        return;
+      }
+      currentUser.coins -= item.cost;
+      if (id === 'pack_skip_3') {
+        currentUser.skipTokens = (currentUser.skipTokens || 0) + 3;
+        showToast('Added +3 Question Skips!');
+      } else {
+        currentUser.unlockedPowers = currentUser.unlockedPowers || [];
+        currentUser.unlockedPowers.push(id);
+        showToast(`Unlocked ${item.name}!`);
+      }
+      triggerConfetti();
+      refreshUI();
+    }
+
+    // ==================== QUIZ ENGINE (GENDER EQUALITY LOCKED) ====================
+    function startQuizLevel(levelId) {
+      const uId = parseInt(levelId.split('-')[0].replace('u', ''), 10);
+      const lvl = MULTIVERSE[uId].levels.find(l => l.id === levelId);
+      if (!lvl) return;
+
+      const extraShields = (currentUser.unlockedPowers || []).includes('power_aegis_shield');
+      const extraTime = (currentUser.unlockedPowers || []).includes('power_chrono_boost');
+
+      activeQuiz = {
+        level: lvl,
+        isBonus: false,
+        qIndex: 0,
+        selectedOption: null,
+        answered: false,
+        score: 0,
+        marksEarnedSession: 0,
+        coinsEarnedSession: 0,
+        shields: extraShields ? 5 : 3,
+        eliminated: [],
+        timerSec: extraTime ? 75 : 45,
+        timerInterval: null
+      };
+      document.getElementById('quiz-modal').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function playBonusQuestion() {
+      if ((currentUser.coins || 0) < 20) {
+        showToast('You need 20 Coins to play a Bonus Equality Question.');
+        return;
+      }
+      currentUser.coins -= 20;
+      savePlayerToDB(currentUser);
+      refreshUI();
+
+      const uId = Math.floor(Math.random() * 5) + 1;
+      const lvl = MULTIVERSE[uId].levels[Math.floor(Math.random() * 20)];
+      const baseQ = lvl.questions[Math.floor(Math.random() * 10)];
+      const bonusQ = { ...baseQ, marks: 80, coins: 45 };
+
+      activeQuiz = {
+        level: {
+          id: 'bonus-q',
+          universeId: uId,
+          title: `BONUS GENDER EQUALITY QUIZ • ${UNIVERSES_META[uId - 1].name}`,
+          questions: [bonusQ],
+          bonusMarks: 40,
+          bonusCoins: 25
+        },
+        isBonus: true,
+        qIndex: 0,
+        selectedOption: null,
+        answered: false,
+        score: 0,
+        marksEarnedSession: 0,
+        coinsEarnedSession: 0,
+        shields: 2,
+        eliminated: [],
+        timerSec: 60,
+        timerInterval: null
+      };
+      document.getElementById('quiz-modal').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function closeQuizModal() {
+      clearInterval(activeQuiz.timerInterval);
+      document.getElementById('quiz-modal').classList.add('hidden');
+    }
+
+    function startQuizTimer() {
+      clearInterval(activeQuiz.timerInterval);
+      const extraTime = (currentUser.unlockedPowers || []).includes('power_chrono_boost');
+      activeQuiz.timerSec = activeQuiz.isBonus ? 60 : (extraTime ? 75 : 45);
+      const el = document.getElementById('quiz-timer');
+      el.textContent = `00:${String(activeQuiz.timerSec).padStart(2, '0')}`;
+      activeQuiz.timerInterval = setInterval(() => {
+        activeQuiz.timerSec--;
+        el.textContent = `00:${String(Math.max(0, activeQuiz.timerSec)).padStart(2, '0')}`;
+        if (activeQuiz.timerSec <= 0) {
+          clearInterval(activeQuiz.timerInterval);
+          if (!activeQuiz.answered) {
+            activeQuiz.answered = true;
+            activeQuiz.shields = Math.max(0, activeQuiz.shields - 1);
+            currentUser.lastPlayedAt = Date.now();
+            savePlayerToDB(currentUser);
+            document.getElementById('quiz-shields-count').textContent = activeQuiz.shields;
+            const fb = document.getElementById('quiz-feedback-box');
+            fb.className = 'rounded-2xl p-3.5 border text-xs sm:text-sm bg-rose-950/60 border-rose-500/40 text-rose-200';
+            fb.innerHTML = `<strong>Time's up!</strong> ${escapeHTML(activeQuiz.level.questions[activeQuiz.qIndex].rationale)}`;
+            fb.classList.remove('hidden');
+            const act = document.getElementById('quiz-action-btn');
+            act.disabled = false;
+            act.textContent = activeQuiz.shields <= 0 ? 'See Score' : (activeQuiz.qIndex < activeQuiz.level.questions.length - 1 ? 'Next Question →' : 'Finish Quiz');
+          }
+        }
+      }, 1000);
+    }
+
+    function renderQuizQuestion() {
+      const lvl = activeQuiz.level;
+      const qObj = lvl.questions[activeQuiz.qIndex];
+      const doubleCoins = (currentUser.unlockedPowers || []).includes('power_double_coins');
+      const coinsLabel = doubleCoins ? qObj.coins * 2 : qObj.coins;
+
+      activeQuiz.selectedOption = null;
+      activeQuiz.answered = false;
+      activeQuiz.eliminated = [];
+
+      document.getElementById('quiz-level-title').textContent = lvl.title.toUpperCase();
+      document.getElementById('quiz-q-counter').textContent = `QUESTION ${activeQuiz.qIndex + 1} OF ${lvl.questions.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((activeQuiz.qIndex + 1) / lvl.questions.length) * 100}%`;
+      document.getElementById('quiz-coins-live').textContent = (currentUser.coins || 0).toLocaleString();
+      document.getElementById('quiz-shields-count').textContent = activeQuiz.shields;
+      document.getElementById('quiz-difficulty-tag').textContent = qObj.tag;
+      document.getElementById('quiz-marks-tag').textContent = `+${qObj.marks} Marks • +${coinsLabel} Coins`;
+      document.getElementById('quiz-question-text').textContent = qObj.q;
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+
+      const act = document.getElementById('quiz-action-btn');
+      act.disabled = true;
+      act.textContent = 'Submit Answer';
+
+      renderQuizOptions();
+      startQuizTimer();
+      refreshIcons();
+    }
+
+    function renderQuizOptions() {
+      const qObj = activeQuiz.level.questions[activeQuiz.qIndex];
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('quiz-options-container').innerHTML = qObj.options.map((opt, idx) => {
+        const elim = activeQuiz.eliminated.includes(idx);
+        const sel = activeQuiz.selectedOption === idx;
+        let cls = 'bg-slate-950/80 border-slate-800 hover:border-cyan-500/50 text-slate-200';
+        if (activeQuiz.answered) {
+          if (idx === qObj.correct) cls = 'bg-emerald-950/70 border-emerald-400 text-emerald-200 font-semibold';
+          else if (sel) cls = 'bg-rose-950/70 border-rose-500 text-rose-200';
+          else cls = 'bg-slate-950/40 border-slate-900 text-slate-500';
+        } else if (sel) {
+          cls = 'bg-cyan-500/20 border-cyan-400 text-white font-semibold';
+        } else if (elim) {
+          cls = 'bg-slate-950/30 border-slate-900 text-slate-600 line-through opacity-40 pointer-events-none';
+        }
+        return `
+          <button type="button" onclick="pickQuizOption(${idx})" ${activeQuiz.answered ? 'disabled' : ''}
+            class="w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 cursor-pointer ${cls}">
+            <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center font-mono text-xs font-bold shrink-0">${letters[idx]}</span>
+            <span class="text-xs sm:text-sm leading-relaxed">${escapeHTML(opt)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickQuizOption(idx) {
+      if (activeQuiz.answered) return;
+      activeQuiz.selectedOption = idx;
+      renderQuizOptions();
+      document.getElementById('quiz-action-btn').disabled = false;
+    }
+
+    function usePower5050() {
+      if (activeQuiz.answered || activeQuiz.eliminated.length > 0) return;
+      const free5050 = (currentUser.unlockedPowers || []).includes('power_free_5050');
+      if (!free5050) {
+        if ((currentUser.coins || 0) < 25) {
+          showToast('Need 25 Coins for 50/50!');
+          return;
+        }
+        currentUser.coins -= 25;
+        savePlayerToDB(currentUser);
+      }
+      const qObj = activeQuiz.level.questions[activeQuiz.qIndex];
+      const wrong = [0, 1, 2, 3].filter(i => i !== qObj.correct).sort(() => Math.random() - 0.5);
+      activeQuiz.eliminated = wrong.slice(0, 2);
+      if (activeQuiz.eliminated.includes(activeQuiz.selectedOption)) {
+        activeQuiz.selectedOption = null;
+        document.getElementById('quiz-action-btn').disabled = true;
+      }
+      document.getElementById('quiz-coins-live').textContent = (currentUser.coins || 0).toLocaleString();
+      renderQuizOptions();
+      showToast('Removed 2 wrong choices!');
+    }
+
+    function usePowerSkipQuestion() {
+      if (activeQuiz.answered) return;
+      if ((currentUser.skipTokens || 0) > 0) {
+        currentUser.skipTokens -= 1;
+      } else if ((currentUser.coins || 0) >= 35) {
+        currentUser.coins -= 35;
+      } else {
+        showToast('Need 35 Coins or a Skip Token to skip!');
+        return;
+      }
+      clearInterval(activeQuiz.timerInterval);
+      const qObj = activeQuiz.level.questions[activeQuiz.qIndex];
+      const doubleCoins = (currentUser.unlockedPowers || []).includes('power_double_coins');
+      const cWon = doubleCoins ? qObj.coins * 2 : qObj.coins;
+
+      activeQuiz.answered = true;
+      activeQuiz.score++;
+      activeQuiz.marksEarnedSession += qObj.marks;
+      activeQuiz.coinsEarnedSession += cWon;
+      currentUser.marks += qObj.marks;
+      currentUser.coins += cWon;
+      currentUser.lastPlayedAt = Date.now();
+      if (!currentUser.solvedQids.includes(qObj.qid)) currentUser.solvedQids.push(qObj.qid);
+      savePlayerToDB(currentUser);
+
+      document.getElementById('quiz-coins-live').textContent = (currentUser.coins || 0).toLocaleString();
+      const fb = document.getElementById('quiz-feedback-box');
+      fb.className = 'rounded-2xl p-3.5 border text-xs sm:text-sm bg-amber-950/60 border-amber-400/50 text-amber-200';
+      fb.innerHTML = `<strong>Skipped (+${qObj.marks} Marks):</strong> ${escapeHTML(qObj.rationale)}`;
+      fb.classList.remove('hidden');
+      renderQuizOptions();
+
+      const act = document.getElementById('quiz-action-btn');
+      act.disabled = false;
+      act.textContent = activeQuiz.qIndex < activeQuiz.level.questions.length - 1 ? 'Next Question →' : 'Finish Quiz';
+    }
+
+    function usePowerAetherOracle() {
+      if (activeQuiz.answered) return;
+      if ((currentUser.coins || 0) < 20) {
+        showToast('Need 20 Coins for an SDG 5 Clue!');
+        return;
+      }
+      currentUser.coins -= 20;
+      savePlayerToDB(currentUser);
+      document.getElementById('quiz-coins-live').textContent = (currentUser.coins || 0).toLocaleString();
+      const qObj = activeQuiz.level.questions[activeQuiz.qIndex];
+      const fb = document.getElementById('quiz-feedback-box');
+      fb.className = 'rounded-2xl p-3.5 border text-xs sm:text-sm bg-cyan-950/60 border-cyan-400/50 text-cyan-200';
+      fb.innerHTML = `<strong>SDG 5 Clue (-20 Coins):</strong> ${escapeHTML(qObj.rationale)}`;
+      fb.classList.remove('hidden');
+    }
+
+    function handleQuizAction() {
+      const lvl = activeQuiz.level;
+      const qObj = lvl.questions[activeQuiz.qIndex];
+
+      if (!activeQuiz.answered) {
+        clearInterval(activeQuiz.timerInterval);
+        activeQuiz.answered = true;
+        currentUser.totalAnswered = (currentUser.totalAnswered || 0) + 1;
+        currentUser.lastPlayedAt = Date.now();
+
+        const right = activeQuiz.selectedOption === qObj.correct;
+        const fb = document.getElementById('quiz-feedback-box');
+        const doubleCoins = (currentUser.unlockedPowers || []).includes('power_double_coins');
+
+        if (right) {
+          const cWon = doubleCoins ? qObj.coins * 2 : qObj.coins;
+          activeQuiz.score++;
+          activeQuiz.marksEarnedSession += qObj.marks;
+          activeQuiz.coinsEarnedSession += cWon;
+          currentUser.totalCorrect = (currentUser.totalCorrect || 0) + 1;
+          currentUser.marks += qObj.marks;
+          currentUser.coins += cWon;
+          if (!currentUser.solvedQids.includes(qObj.qid)) currentUser.solvedQids.push(qObj.qid);
+          fb.className = 'rounded-2xl p-3.5 border text-xs sm:text-sm bg-emerald-950/60 border-emerald-400/50 text-emerald-200';
+          fb.innerHTML = `<strong>Correct! +${qObj.marks} Marks, +${cWon} Coins.</strong> ${escapeHTML(qObj.rationale)}`;
+        } else {
+          activeQuiz.shields = Math.max(0, activeQuiz.shields - 1);
+          document.getElementById('quiz-card').classList.add('shake-anim');
+          setTimeout(() => document.getElementById('quiz-card').classList.remove('shake-anim'), 420);
+          fb.className = 'rounded-2xl p-3.5 border text-xs sm:text-sm bg-rose-950/60 border-rose-500/40 text-rose-200';
+          fb.innerHTML = `<strong>Not quite:</strong> ${escapeHTML(qObj.rationale)}`;
+        }
+
+        savePlayerToDB(currentUser);
+        fb.classList.remove('hidden');
+        document.getElementById('quiz-shields-count').textContent = activeQuiz.shields;
+        document.getElementById('quiz-coins-live').textContent = (currentUser.coins || 0).toLocaleString();
+        renderQuizOptions();
+
+        const act = document.getElementById('quiz-action-btn');
+        act.textContent = activeQuiz.shields <= 0 ? 'See Score' : (activeQuiz.qIndex < lvl.questions.length - 1 ? 'Next Question →' : 'Finish Quiz');
+      } else {
+        if (activeQuiz.shields <= 0 || activeQuiz.qIndex >= lvl.questions.length - 1) {
+          finishQuiz();
+        } else {
+          activeQuiz.qIndex++;
+          renderQuizQuestion();
+        }
+      }
+    }
+
+    function finishQuiz() {
+      closeQuizModal();
+      const lvl = activeQuiz.level;
+      const total = lvl.questions.length;
+      const pct = (activeQuiz.score / total) * 100;
+      const passed = activeQuiz.shields > 0 && pct >= 70;
+      currentUser.lastPlayedAt = Date.now();
+
+      if (passed) {
+        activeQuiz.marksEarnedSession += lvl.bonusMarks;
+        activeQuiz.coinsEarnedSession += lvl.bonusCoins;
+        currentUser.marks += lvl.bonusMarks;
+        currentUser.coins += lvl.bonusCoins;
+        if (!activeQuiz.isBonus && !(currentUser.completedLevels || []).includes(lvl.id)) {
+          currentUser.completedLevels.push(lvl.id);
+        }
+      }
+
+      savePlayerToDB(currentUser);
+      refreshUI();
+
+      document.getElementById('result-status-tag').textContent = passed ? 'LEVEL CLEARED' : 'TRY AGAIN (NEED 70%+)';
+      document.getElementById('result-title').textContent = passed ? 'Great Job!' : 'Keep Going!';
+      document.getElementById('result-subtitle').textContent = passed
+        ? 'Marks and Coins added. You are now #1 under "Played Last" on the Real-Player Leaderboard!'
+        : 'Score at least 70% with shields left to clear this level.';
+      document.getElementById('result-score').textContent = `${activeQuiz.score}/${total}`;
+      document.getElementById('result-marks').textContent = `+${activeQuiz.marksEarnedSession}`;
+      document.getElementById('result-coins').textContent = `+${activeQuiz.coinsEarnedSession}`;
+      document.getElementById('result-modal').classList.remove('hidden');
+      if (passed) triggerConfetti();
+      refreshIcons();
+    }
+
+    function closeResultModal() {
+      document.getElementById('result-modal').classList.add('hidden');
+    }
+
+    // ==================== AETHER-X ALL-FIELD AI (CS, SOCIAL, EVERY FIELD) ====================
+    const ALL_FIELD_AI_TOPICS = [
+      {
+        keys: ['computer', 'cs', 'algorithm', 'data structure', 'array', 'tree', 'graph', 'sort', 'binary', 'complexity', 'big o', 'recursion', 'code', 'program', 'python', 'javascript', 'java', 'c++', 'sql', 'database', 'network', 'http', 'tcp', 'os', 'operating system', 'cpu', 'memory'],
+        answer: () => `<strong>AETHER-X // Computer Science &amp; Software Engineering</strong><br>
+• <strong>Algorithms &amp; Data Structures:</strong> Arrays, hash tables, trees, graphs, and sorting/searching algorithms optimize time and memory. Binary search runs in <code>O(log n)</code> on sorted arrays; recursion solves problems by breaking them into smaller self-similar subproblems with a base case.<br>
+• <strong>Systems &amp; Networking:</strong> Operating systems manage processes, threads, scheduling, and virtual memory; web systems communicate over layered protocols (DNS, TCP/IP, HTTP/HTTPS).<br>
+• <strong>Binary Search Example (JavaScript):</strong>
+<pre class="mt-1.5 p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] overflow-x-auto text-cyan-200">function binarySearch(arr, target) {
+  let lo = 0, hi = arr.length - 1;
+  while (lo &lt;= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (arr[mid] === target) return mid;
+    if (arr[mid] &lt; target) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return -1;
+}</pre>`
+      },
+      {
+        keys: ['social', 'society', 'sociology', 'civics', 'democracy', 'constitution', 'culture', 'economy', 'economics', 'history', 'geography', 'community', 'law', 'justice', 'rights', 'government'],
+        answer: () => `<strong>AETHER-X // Social Studies, Civics &amp; Society</strong><br>
+• <strong>Social Institutions:</strong> Societies organize cooperation through family, education, legal frameworks, economic markets, and civic institutions.<br>
+• <strong>Civics &amp; Governance:</strong> Democratic governance relies on the rule of law, representation, public accountability, and equal protection of fundamental rights.<br>
+• <strong>Economics &amp; Mobility:</strong> Access to education, healthcare, infrastructure, and fair markets drives social mobility and shared prosperity.`
+      },
+      {
+        keys: ['math', 'maths', 'equation', 'algebra', 'geometry', 'calculus', 'probability', 'statistics', 'percentage', 'fraction'],
+        answer: () => `<strong>AETHER-X // Mathematics &amp; Quantitative Reasoning</strong><br>
+• <strong>Step-by-Step Method:</strong> Identify known values, define the unknown variable, apply the governing equation or theorem, simplify carefully, and verify units.<br>
+• <strong>Core Fields:</strong> Algebra models relationships, geometry studies shapes and space, and probability/statistics quantify uncertainty and data distributions.`
+      },
+      {
+        keys: ['science', 'physics', 'chemistry', 'biology', 'energy', 'force', 'newton', 'atom', 'cell', 'photosynthesis', 'climate', 'planet', 'space'],
+        answer: () => `<strong>AETHER-X // Natural Sciences (Physics, Chemistry, Biology)</strong><br>
+• <strong>Scientific Method:</strong> Observation → testable hypothesis → controlled experiment/evidence → analysis → peer verification.<br>
+• <strong>Core Laws:</strong> Physics explains motion, forces, and energy conservation; chemistry explains atomic bonding and reactions; biology explains cellular life, genetics, and ecosystems.`
+      },
+      {
+        keys: ['gender', 'equality', 'equal', 'women', 'men', 'pay gap', 'sdg 5', 'sdg 9', 'cedaw'],
+        answer: () => `<strong>AETHER-X // UN SDG 5 &amp; SDG 9 Gender Equality Nexus</strong><br>
+Advancing gender equality combines equal pay for work of equal value, shared unpaid care work (Target 5.4), equal leadership (Target 5.5), legal/property rights (Target 5.a), and inclusive STEM/AI innovation (Target 5.b × 9.5)—unlocking $12T–$28T in potential global GDP growth.`
+      }
+    ];
+
+    function initAetherGreeting() {
+      const box = document.getElementById('aether-messages');
+      if (box.children.length > 0) return;
+      appendAetherMsg('ai', `<strong>AETHER-X All-Field AI Ready.</strong><br>Ask me about <strong>Computer Science</strong>, <strong>Social Studies</strong>, <strong>Math</strong>, <strong>Science</strong>, or <strong>any field</strong>. Meanwhile, all 1,000 quiz levels remain strictly focused on <strong>Gender Equality (UN SDG 5)</strong>.`);
+    }
+
+    function clearAetherChat() {
+      document.getElementById('aether-messages').innerHTML = '';
+      initAetherGreeting();
+    }
+
+    function toggleGeminiDrawer() {
+      const drawer = document.getElementById('gemini-key-drawer');
+      drawer.classList.toggle('hidden');
+      document.getElementById('gemini-key-input').value = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+    }
+
+    function saveGeminiKey() {
+      const val = document.getElementById('gemini-key-input').value.trim();
+      if (val) {
+        localStorage.setItem(GEMINI_KEY_STORAGE, val);
+        showToast('Gemini API key saved for live cloud answers!');
+      } else {
+        localStorage.removeItem(GEMINI_KEY_STORAGE);
+        showToast('Switched to built-in offline All-Field AI.');
+      }
+      document.getElementById('gemini-key-drawer').classList.add('hidden');
+    }
+
+    function appendAetherMsg(role, htmlOrText) {
+      const box = document.getElementById('aether-messages');
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'ml-auto max-w-[82%] rounded-2xl rounded-tr-sm p-3.5 bg-[#FF3A21]/15 border border-[#FF3A21]/40 text-xs sm:text-sm';
+        div.textContent = htmlOrText;
+      } else {
+        div.className = 'mr-auto max-w-[90%] rounded-2xl rounded-tl-sm p-3.5 bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-cyan-500/35 text-xs sm:text-sm leading-relaxed';
+        div.innerHTML = htmlOrText;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askAetherPreset(txt) {
+      document.getElementById('aether-input').value = txt;
+      handleAetherSubmit(new Event('submit'));
+    }
+
+    async function handleAetherSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('aether-input');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      appendAetherMsg('user', q);
+
+      // Safe math expression evaluator without eval/Function
+      const mathCandidate = q.replace(/\s+/g, '');
+      if (/^[0-9+\-*/().]+$/.test(mathCandidate) && /[+\-*/]/.test(mathCandidate) && mathCandidate.length >= 3) {
+        const res = safeEvalMath(mathCandidate);
+        if (res !== null) {
+          appendAetherMsg('ai', `<strong>AETHER-X // Math Result</strong><br><code>${escapeHTML(q)}</code> = <strong class="text-cyan-500 dark:text-cyan-300">${res}</strong>`);
+          return;
+        }
+      }
+
+      const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE);
+      if (apiKey) {
+        try {
+          const resp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: 'You are AETHER-X, an expert All-Field AI assistant covering Computer Science, Social Studies, STEM, and general knowledge clearly and concisely.' }] },
+                contents: [{ role: 'user', parts: [{ text: q }] }]
+              })
+            }
+          );
+          if (resp.ok) {
+            const data = await resp.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) {
+              appendAetherMsg('ai', escapeHTML(text).replace(/\n/g, '<br>'));
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
+      const lower = q.toLowerCase();
+      let best = null;
+      let bestScore = 0;
+      ALL_FIELD_AI_TOPICS.forEach(t => {
+        let s = 0;
+        t.keys.forEach(k => { if (lower.includes(k)) s++; });
+        if (s > bestScore) {
+          bestScore = s;
+          best = t;
+        }
+      });
+
+      const replyHtml = best
+        ? best.answer(q)
+        : `<strong>AETHER-X // Cross-Field Answer</strong><br>Regarding <strong>"${escapeHTML(q)}"</strong>: break the topic down into its <em>core definition</em>, <em>key mechanisms or rules</em>, and a <em>concrete real-world example</em>. Ask a follow-up naming the specific discipline (Computer Science, Social Studies, Math, Science, History, etc.) for a deeper breakdown!`;
+
+      setTimeout(() => appendAetherMsg('ai', replyHtml), 80);
+    }
+
+    function safeEvalMath(expr) {
+      try {
+        const tokens = expr.match(/(\d+\.?\d*|\.\d+|[+\-*/()])/g);
+        if (!tokens || tokens.join('') !== expr) return null;
+        let pos = 0;
+        function parseExpr() {
+          let val = parseTerm();
+          while (tokens[pos] === '+' || tokens[pos] === '-') {
+            const op = tokens[pos++];
+            const right = parseTerm();
+            val = op === '+' ? val + right : val - right;
+          }
+          return val;
+        }
+        function parseTerm() {
+          let val = parseFactor();
+          while (tokens[pos] === '*' || tokens[pos] === '/') {
+            const op = tokens[pos++];
+            const right = parseFactor();
+            if (op === '/' && right === 0) return NaN;
+            val = op === '*' ? val * right : val / right;
+          }
+          return val;
+        }
+        function parseFactor() {
+          if (tokens[pos] === '(') {
+            pos++;
+            const val = parseExpr();
+            if (tokens[pos++] !== ')') return NaN;
+            return val;
+          }
+          if (tokens[pos] === '-') {
+            pos++;
+            return -parseFactor();
+          }
+          return parseFloat(tokens[pos++]);
+        }
+        const out = parseExpr();
+        return pos === tokens.length && Number.isFinite(out) ? Number(out.toFixed(6)) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // ==================== REAL-PLAYER LEADERBOARD (NO AI BOTS, PLAYED LAST DEFAULT) ====================
+    function setLeaderboardSort(mode) {
+      lbSortMode = mode;
+      document.getElementById('lb-sort-recent').className = mode === 'recent'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#FF3A21] text-white cursor-pointer'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer';
+      document.getElementById('lb-sort-marks').className = mode === 'marks'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#FF3A21] text-white cursor-pointer'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer';
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      if (!currentUser) return;
+      const list = getRealPlayersSorted(lbSortMode);
+      const first = list[0], second = list[1], third = list[2];
+
+      document.getElementById('podium-container').innerHTML = [
+        { p: second, label: '2ND', medal: '🥈', cls: 'podium-2 h-32 sm:h-36', col: 'text-slate-600 dark:text-slate-200' },
+        { p: first, label: '1ST', medal: '👑', cls: 'podium-1 h-40 sm:h-44', col: 'text-amber-600 dark:text-amber-300' },
+        { p: third, label: '3RD', medal: '🥉', cls: 'podium-3 h-28 sm:h-32', col: 'text-amber-700 dark:text-amber-500' }
+      ].map(slot => {
+        if (!slot.p) return `<div></div>`;
+        const isMe = slot.p.username.toLowerCase() === currentUser.username.toLowerCase();
+        return `
+          <div class="flex flex-col items-center">
+            <div class="relative mb-2">
+              ${renderAvatarSVG(slot.p.avatar, 'w-12 h-12 sm:w-14 sm:h-14 border-2 border-white/20')}
+              <span class="absolute -top-2 -right-2 text-base">${slot.medal}</span>
+            </div>
+            <div class="text-xs font-bold truncate max-w-[110px] text-center">${escapeHTML(slot.p.username)} ${isMe ? '(You)' : ''}</div>
+            <div class="font-mono text-[11px] ${slot.col} font-bold mb-2">${(slot.p.marks || 0).toLocaleString()} Marks</div>
+            <div class="w-full ${slot.cls} rounded-t-2xl flex flex-col items-center justify-center p-2 text-center">
+              <span class="font-mono text-xs font-extrabold ${slot.col}">${slot.label}</span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400">${escapeHTML(slot.p.friendCode)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('leaderboard-list').innerHTML = list.map((p, i) => {
+        const isMe = p.username.toLowerCase() === currentUser.username.toLowerCase();
+        return `
+          <div class="flex items-center justify-between p-3.5 rounded-2xl border ${isMe ? 'bg-[#FF3A21]/10 border-[#FF3A21]/50' : 'bg-slate-100/75 dark:bg-slate-950/65 border-slate-200 dark:border-slate-800/80'}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-7 text-center font-mono text-xs font-extrabold ${i < 3 ? 'text-amber-500' : 'text-slate-500'}">#${i + 1}</div>
+              ${renderAvatarSVG(p.avatar, 'w-10 h-10 shrink-0')}
+              <div class="min-w-0">
+                <div class="text-sm font-bold flex items-center gap-2 flex-wrap">
+                  <span class="truncate">${escapeHTML(p.username)}</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-900 text-cyan-700 dark:text-cyan-300 border border-slate-300 dark:border-slate-700">${escapeHTML(p.friendCode)}</span>
+                  ${isMe ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-[#FF3A21] text-white font-extrabold">YOU</span>' : ''}
+                  ${lbSortMode === 'recent' && i === 0 && p.lastPlayedAt ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 font-bold">PLAYED LAST</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${formatLastPlayed(p.lastPlayedAt)}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-mono text-sm font-bold text-[#FF3A21] dark:text-cyan-300">${(p.marks || 0).toLocaleString()} Marks</div>
+              <div class="text-[10px] text-amber-600 dark:text-amber-300 font-mono">${(p.coins || 0).toLocaleString()} Coins</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== REAL FRIENDS, FRIEND CODES & DIRECT CHAT ====================
+    function getChatsStore() {
+      try {
+        return JSON.parse(localStorage.getItem(CHATS_KEY) || '{}');
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveChatsStore(store) {
+      localStorage.setItem(CHATS_KEY, JSON.stringify(store));
+    }
+
+    function chatPairKey(userA, userB) {
+      return [userA.toLowerCase(), userB.toLowerCase()].sort().join('__');
+    }
+
+    function copyMyFriendCode() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentUser.friendCode).catch(() => {});
+      }
+      showToast(`Copied your Friend Code: ${currentUser.friendCode}`);
+    }
+
+    function processAddFriendCode(rawCode) {
+      const code = rawCode.trim().toUpperCase();
+      if (!code || !currentUser) return;
+
+      if (code === currentUser.friendCode.toUpperCase()) {
+        showToast('That is your own Friend Code! Share it with another real player.');
+        return;
+      }
+
+      const db = getAllPlayersMap();
+      const targetPlayer = Object.values(db).find(p => p.friendCode.toUpperCase() === code);
+      if (!targetPlayer) {
+        showToast(`No real player found with code ${code}. Ask the other player to create an account or check their code.`);
+        return;
+      }
+
+      currentUser.friendCodes = currentUser.friendCodes || [];
+      if (!currentUser.friendCodes.includes(targetPlayer.friendCode)) {
+        currentUser.friendCodes.push(targetPlayer.friendCode);
+      }
+
+      targetPlayer.friendCodes = targetPlayer.friendCodes || [];
+      if (!targetPlayer.friendCodes.includes(currentUser.friendCode)) {
+        targetPlayer.friendCodes.push(currentUser.friendCode);
+      }
+
+      db[currentUser.username.toLowerCase()] = currentUser;
+      db[targetPlayer.username.toLowerCase()] = targetPlayer;
+      localStorage.setItem(USERS_KEY, JSON.stringify(db));
+      localStorage.setItem(SESSION_KEY, currentUser.username.toLowerCase());
+
+      selectedFriendCode = targetPlayer.friendCode;
+      showToast(`You and ${targetPlayer.username} (${targetPlayer.friendCode}) are now friends!`);
+      renderFriendsAndChat();
+      refreshIcons();
+    }
+
+    function addFriendByCode(e) {
+      e.preventDefault();
+      const inp = document.getElementById('friend-code-input');
+      processAddFriendCode(inp.value);
+      inp.value = '';
+    }
+
+    function selectFriendForChat(code) {
+      selectedFriendCode = code;
+      renderFriendsAndChat();
+      refreshIcons();
+    }
+
+    function renderFriendsAndChat() {
+      if (!currentUser) return;
+      document.getElementById('my-friend-code-display').textContent = currentUser.friendCode;
+
+      const db = getAllPlayersMap();
+      const allOtherPlayers = Object.values(db).filter(p => p.username.toLowerCase() !== currentUser.username.toLowerCase());
+
+      document.getElementById('other-players-directory').innerHTML = allOtherPlayers.length === 0
+        ? `<div class="text-[11px] text-slate-500">No other player accounts created yet. Logout and create a second player account to test Friend Codes &amp; Chat!</div>`
+        : allOtherPlayers.map(p => {
+            const alreadyFriend = (currentUser.friendCodes || []).includes(p.friendCode);
+            return `
+              <div class="flex items-center justify-between bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5 text-[11px]">
+                <span class="font-semibold truncate">${escapeHTML(p.username)} <span class="font-mono text-cyan-600 dark:text-cyan-300">(${escapeHTML(p.friendCode)})</span></span>
+                ${alreadyFriend
+                  ? `<button type="button" onclick="selectFriendForChat('${p.friendCode}')" class="text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold cursor-pointer">Chat ✓</button>`
+                  : `<button type="button" onclick="processAddFriendCode('${p.friendCode}')" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-bold hover:bg-cyan-500/30 cursor-pointer">+ Add</button>`}
+              </div>
+            `;
+          }).join('');
+
+      const myFriends = allOtherPlayers.filter(p => (currentUser.friendCodes || []).includes(p.friendCode));
+      if (!selectedFriendCode && myFriends.length > 0) {
+        selectedFriendCode = myFriends[0].friendCode;
+      }
+      if (selectedFriendCode && !myFriends.some(f => f.friendCode === selectedFriendCode)) {
+        selectedFriendCode = myFriends[0] ? myFriends[0].friendCode : null;
+      }
+
+      document.getElementById('friends-chips-bar').innerHTML = myFriends.length === 0
+        ? `<span class="text-xs text-slate-500">No friends added yet</span>`
+        : myFriends.map(f => {
+            const active = f.friendCode === selectedFriendCode;
+            return `
+              <button type="button" onclick="selectFriendForChat('${f.friendCode}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap border transition cursor-pointer ${active ? 'bg-[#FF3A21]/15 border-[#FF3A21] text-[#FF3A21] dark:text-cyan-200' : 'bg-slate-100 dark:bg-slate-950 border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-400'}">
+                ${renderAvatarSVG(f.avatar, 'w-5 h-5')}
+                <span>${escapeHTML(f.username)}</span>
+              </button>
+            `;
+          }).join('');
+
+      const activeFriend = myFriends.find(f => f.friendCode === selectedFriendCode);
+      const chatBox = document.getElementById('friend-chat-messages');
+
+      if (!activeFriend) {
+        document.getElementById('chat-active-header').textContent = 'Add a Friend Code to Chat';
+        chatBox.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-500 text-center px-4">Add another real player using their Friend Code on the left to chat directly.</div>`;
+        return;
+      }
+
+      document.getElementById('chat-active-header').textContent = `Chat with ${activeFriend.username} (${activeFriend.friendCode})`;
+      const store = getChatsStore();
+      const key = chatPairKey(currentUser.username, activeFriend.username);
+      const msgs = store[key] || [];
+
+      if (msgs.length === 0) {
+        chatBox.innerHTML = `<div class="text-center text-xs text-slate-500 py-8">No messages yet with ${escapeHTML(activeFriend.username)}. Say hello!</div>`;
+      } else {
+        chatBox.innerHTML = msgs.map(m => {
+          const mine = m.sender.toLowerCase() === currentUser.username.toLowerCase();
+          const timeStr = new Date(m.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          return `
+            <div class="${mine ? 'ml-auto bg-[#FF3A21]/15 border-[#FF3A21]/40' : 'mr-auto bg-slate-100 dark:bg-slate-950/90 border-slate-300 dark:border-slate-800'} max-w-[80%] rounded-2xl px-3.5 py-2.5 border text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-3 text-[10px] font-mono text-slate-500 dark:text-slate-400 mb-1">
+                <strong class="${mine ? 'text-[#FF3A21] dark:text-cyan-300' : 'text-purple-600 dark:text-purple-300'}">${escapeHTML(m.sender)}</strong>
+                <span>${timeStr}</span>
+              </div>
+              <div>${escapeHTML(m.text)}</div>
+            </div>
+          `;
+        }).join('');
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+
+    function sendFriendMessage(e) {
+      e.preventDefault();
+      if (!currentUser || !selectedFriendCode) {
+        showToast('Select or add a real friend first!');
+        return;
+      }
+      const db = getAllPlayersMap();
+      const friend = Object.values(db).find(p => p.friendCode === selectedFriendCode);
+      if (!friend) return;
+
+      const inp = document.getElementById('friend-chat-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+
+      const store = getChatsStore();
+      const key = chatPairKey(currentUser.username, friend.username);
+      store[key] = store[key] || [];
+      store[key].push({
+        sender: currentUser.username,
+        text,
+        ts: Date.now()
+      });
+      saveChatsStore(store);
+      renderFriendsAndChat();
+      refreshIcons();
+    }
+
+    // ==================== AVATAR STUDIO ====================
+    function renderAvatarStudio() {
+      if (!currentUser) return;
+      document.getElementById('studio-preview-avatar').innerHTML = renderAvatarSVG(currentUser.avatar, 'w-full h-full');
+      document.getElementById('studio-preview-name').textContent = currentUser.username;
+      document.getElementById('studio-preview-code').textContent = `Friend Code: ${currentUser.friendCode}`;
+
+      document.getElementById('studio-avatar-grid').innerHTML = AVATARS.map(av => `
+        <button type="button" onclick="setAvatar('${av.id}')"
+          class="p-2 rounded-2xl border-2 transition flex flex-col items-center gap-1.5 cursor-pointer ${currentUser.avatar === av.id ? 'border-[#FF3A21] dark:border-cyan-400 bg-[#FF3A21]/10 scale-105' : 'border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-950/60 opacity-75 hover:opacity-100'}">
+          ${renderAvatarSVG(av.id, 'w-14 h-14')}
+          <span class="text-[10px] font-mono text-slate-600 dark:text-slate-300">${av.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function setAvatar(id) {
+      currentUser.avatar = id;
+      refreshUI();
+      showToast('Avatar updated!');
+    }
+
+    // ==================== BOOT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      initAuthScreen();
+      refreshIcons();
+
+      const savedSession = localStorage.getItem(SESSION_KEY);
+      const db = getAllPlayersMap();
+      if (savedSession && db[savedSession]) {
+        currentUser = db[savedSession];
+        currentUser.lastActiveAt = Date.now();
+        savePlayerToDB(currentUser);
+        document.getElementById('auth-gate').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        initAetherGreeting();
+        refreshUI();
+        switchTab(currentTab);
+      }
+    });
+  </script>
+</body>
+</html>
